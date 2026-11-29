@@ -20,4 +20,5 @@ export const CONTENT = site as {
   priceRange: Localized
 }
 
-export const SHOW_PENDING = import.meta.env.DEV || new URLSearchParams(location.search).has('pendencias')
+/** Pending placeholders are hidden everywhere. Set to true to show them again on the dev server. */
+export const SHOW_PENDING = false
