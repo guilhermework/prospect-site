@@ -1,72 +1,76 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { finePointer, isNarrow, MQ, reducedMotion } from '../core/env'
+import { clamp01, finePointer, MQ, reducedMotion } from '../core/env'
 import { S, toBox } from '../core/sceneState'
 import { anchor, scrollToY } from '../core/scroll'
 import { useI18n } from '../i18n'
+import { Wordmark } from '../brand/Logo'
 import { Roll } from '../components/Roll'
 import { WaLink } from '../components/WhatsApp'
 
-/** Splits a line into words (kept together) and characters (animated individually). */
-function SplitLine({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(' ').map((w, wi, all) => (
-        <Fragment key={wi}>
-          <span className="h-w">
-            {[...w].map((c, ci) => (
-              <span className="h-ch" key={ci}>
-                {c}
-              </span>
-            ))}
-          </span>
-          {wi < all.length - 1 ? ' ' : null}
-        </Fragment>
-      ))}
-    </>
-  )
-}
-
+/**
+ * The first screen is the Prospect lockup. The star is not an image: it is the 3D tower with
+ * all its plates stacked flat toward the camera (S.logo = 1). Scrolling fades the name, and
+ * the star turns over and opens floor by floor into the tower (S.logo → 0), which then starts
+ * to break apart (S.explode) on its way into the showcase.
+ */
 export function Hero() {
   const { t, lang } = useI18n()
   const root = useRef<HTMLElement>(null)
 
-  // entrance + scroll-out
+  // entrance + scroll
   useEffect(() => {
     const el = root.current!
     const ctx = gsap.context(() => {
       if (!document.documentElement.classList.contains('is-revealed')) {
-        gsap.set('.h-line-in', { yPercent: 118 })
         // opacity only (never visibility): the buttons stay reachable by keyboard
-        gsap.set(['.hero-label', '.hero-side > *', '.hero-foot'], { opacity: 0, y: 22 })
+        gsap.set('.hero-word', { opacity: 0, x: -28 })
+        gsap.set(['.hero-copy > *', '.hero-foot > *'], { opacity: 0, y: 18 })
       }
       const mm = gsap.matchMedia()
       mm.add(MQ.immersive, () => {
-        const tl = gsap
+        // the stage is sticky for the first ~half of the section: the star turns while it holds.
+        // Scroll moves the wrappers, the entrance moves their children: the two never fight.
+        gsap
           .timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
-          .to('.hero-title', { yPercent: -38, ease: 'none' }, 0)
-          .to('.hero-title', { opacity: 0, ease: 'power1.in' }, 0.15)
-          .to('.hero-label', { y: -60, opacity: 0, ease: 'none' }, 0)
-        // whatever would scroll across the 3D tower fades out before it gets there
-        tl.to('.hero-foot', { opacity: 0, duration: 0.08, ease: 'none' }, 0)
-        if (isNarrow()) tl.to('.hero-side', { opacity: 0, duration: 0.09, ease: 'none' }, 0)
-        else tl.to('.hero-side', { y: -90, opacity: 0, ease: 'none' }, 0)
+          .to('.hero-name', { x: 60, opacity: 0, duration: 0.1, ease: 'power1.in' }, 0)
+          .to('.hero-copy', { y: -40, opacity: 0, duration: 0.09, ease: 'power1.in' }, 0)
+          .to('.hero-foot', { opacity: 0, duration: 0.05, ease: 'none' }, 0)
+          .set({}, {}, 1)
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom top',
+          onUpdate: (s) => {
+            const p = s.progress
+            S.logo = 1 - clamp01((p - 0.03) / 0.32)
+            S.explode = clamp01((p - 0.42) / 0.58) * 0.45
+          },
+        })
       })
-      // the tower starts breaking apart as the visitor leaves the first screen
-      ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top', onUpdate: (s) => (S.explode = s.progress * 0.45) })
+      // reduced motion: no sticky stage, the star simply becomes the tower as the page moves on
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom top',
+          onUpdate: (s) => {
+            S.logo = s.progress > 0.2 ? 0 : 1
+            S.explode = s.progress * 0.45
+          },
+        })
+      })
     }, el)
 
     const reveal = () =>
       ctx.add(() => {
-        const chars = gsap.utils.toArray<HTMLElement>('.h-ch', el)
+        const d = (s: number) => (reducedMotion ? 0 : s)
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
-          .to('.h-line-in', { yPercent: 0, duration: reducedMotion ? 0 : 1.5, stagger: 0.11 })
-          .fromTo(chars, { '--wd': 62 }, { '--wd': 100, duration: reducedMotion ? 0 : 1.8, stagger: { each: 0.014 }, ease: 'power3.out' }, 0)
-          .to('.hero-label', { opacity: 1, y: 0, duration: 0.9 }, 0.25)
-          .to('.hero-side > *', { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.55)
-          .to('.hero-foot', { opacity: 1, y: 0, duration: 0.9 }, 0.9)
+          .to('.hero-word', { opacity: 1, x: 0, duration: d(1.4) }, 0.35)
+          .to('.hero-copy > *', { opacity: 1, y: 0, duration: d(1), stagger: 0.08 }, 0.7)
+          .to('.hero-foot > *', { opacity: 1, y: 0, duration: d(1) }, 1)
       })
     if (document.documentElement.classList.contains('is-revealed')) reveal()
     else window.addEventListener('prospect:reveal', reveal, { once: true })
@@ -76,101 +80,44 @@ export function Hero() {
     }
   }, [])
 
-  // tell the 3D scene where the empty space is, so the tower never sits behind text
+  // tell the 3D scene where the star sits in the lockup, and where the tower may grow after
   useEffect(() => {
     const el = root.current!
     const measure = () => {
-      if (window.scrollY > 24) return // the title is mid scroll-out: keep the last box
-      const base = el.getBoundingClientRect().top
-      const title = el.querySelector<HTMLElement>('.hero-title')!.getBoundingClientRect()
-      const side = el.querySelector<HTMLElement>('.hero-side')!.getBoundingClientRect()
+      if (window.scrollY > 24) return // mid scroll: keep the last boxes
+      const mark = el.querySelector<HTMLElement>('.hero-mark')!.getBoundingClientRect()
+      S.logoBox = toBox(mark.left, mark.top, mark.right, mark.bottom)
       const vw = window.innerWidth
       const vh = window.innerHeight
-      if (vw >= 900) {
-        // desktop: the column right of the text
-        const textRight = Math.max(side.right, ...[...el.querySelectorAll('.h-w')].map((w) => w.getBoundingClientRect().right))
-        S.heroBox = toBox(textRight + 32, 112, vw - 24, vh - 52)
-      } else {
-        // phone: the band between the headline and the supporting text
-        S.heroBox = toBox(0, title.bottom - base + 4, vw, side.top - base - 4)
-      }
-      // very narrow screens leave little free room: dim the sculpture so the title reads
-      S.faint = vw < 380 ? 1 : 0
+      // once the text has gone, the tower has the middle of the screen to itself
+      S.heroBox = vw >= 900 ? toBox(vw * 0.18, 84, vw * 0.82, vh - 28) : toBox(vw * 0.1, 96, vw * 0.9, vh - 56)
+      S.faint = 0
     }
     const ro = new ResizeObserver(measure)
-    el.querySelectorAll('.hero-title, .hero-side').forEach((n) => ro.observe(n))
+    ro.observe(el.querySelector('.hero-lockup')!)
     window.addEventListener('resize', measure)
     // arriving by a deep link, the first measurement happens when the top comes into view
     window.addEventListener('scroll', measure, { passive: true })
     document.fonts.ready.then(measure)
-    // the headline settles (width animation) a moment after the reveal
-    const later = [600, 2200, 4200].map((ms) => window.setTimeout(measure, ms))
-    window.addEventListener('prospect:reveal', () => later.push(window.setTimeout(measure, 2100)), { once: true })
     measure()
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', measure)
       window.removeEventListener('scroll', measure)
-      later.forEach(clearTimeout)
     }
   }, [lang])
 
   // the buttons fade out as the page scrolls: focusing one brings them back into view
   useEffect(() => {
-    const side = root.current!.querySelector<HTMLElement>('.hero-side')!
+    const copy = root.current!.querySelector<HTMLElement>('.hero-copy')!
     const onFocus = () => {
       if (window.scrollY > 24) requestAnimationFrame(() => scrollToY(0, 0, true))
     }
-    side.addEventListener('focusin', onFocus)
-    return () => side.removeEventListener('focusin', onFocus)
+    copy.addEventListener('focusin', onFocus)
+    return () => copy.removeEventListener('focusin', onFocus)
   }, [])
 
-  // characters lean away from the cursor (width + lift), with their own easing
-  useEffect(() => {
-    if (!finePointer || reducedMotion) return
-    const el = root.current!
-    const chars = gsap.utils.toArray<HTMLElement>('.h-ch', el)
-    const near = chars.map(() => 0)
-    const target = chars.map(() => 0)
-    let mx = -9999
-    let my = -9999
-    let raf = 0
-    const loop = () => {
-      raf = 0
-      let moving = false
-      const rects = chars.map((c) => c.getBoundingClientRect())
-      rects.forEach((r, i) => {
-        const dx = mx - (r.left + r.width / 2)
-        const dy = my - (r.top + r.height / 2)
-        target[i] = Math.max(0, 1 - Math.hypot(dx, dy * 1.3) / 170)
-      })
-      chars.forEach((c, i) => {
-        const v = near[i] + (target[i] - near[i]) * 0.14
-        if (Math.abs(v - near[i]) > 0.001) moving = true
-        near[i] = v
-        c.style.setProperty('--near', v.toFixed(3))
-      })
-      if (moving) raf = requestAnimationFrame(loop)
-    }
-    const onMove = (e: PointerEvent) => {
-      mx = e.clientX
-      my = e.clientY
-      if (!raf) raf = requestAnimationFrame(loop)
-    }
-    const onLeave = () => {
-      mx = my = -9999
-      if (!raf) raf = requestAnimationFrame(loop)
-    }
-    el.addEventListener('pointermove', onMove)
-    el.addEventListener('pointerleave', onLeave)
-    return () => {
-      cancelAnimationFrame(raf)
-      el.removeEventListener('pointermove', onMove)
-      el.removeEventListener('pointerleave', onLeave)
-    }
-  }, [lang])
-
-  // drag to spin the tower, with inertia on release. Works with mouse and finger.
+  // drag to spin the star / tower, with inertia on release. Works with mouse and finger.
   useEffect(() => {
     const el = root.current!
     let down = false
@@ -213,37 +160,35 @@ export function Hero() {
 
   return (
     <section className="hero" id="top" ref={root} tabIndex={-1} aria-labelledby="hero-title" data-cursor={`label:${t.cursor.drag}`}>
-      <p className="hero-label" data-cursor="">
-        {t.hero.label}
-      </p>
-      <h1 className="hero-title" id="hero-title" data-cursor="">
-        {t.hero.title.map((line, i) => (
-          <Fragment key={i}>
-            <span className="h-line">
-              <span className="h-line-in">
-                <SplitLine text={line} />
-              </span>
-            </span>{' '}
-          </Fragment>
-        ))}
-      </h1>
-      <div className="hero-side">
-        <p className="hero-sub" data-cursor="">
-          {t.hero.sub}
-        </p>
-        <div className="hero-ctas">
-          <WaLink placement="hero" label={t.hero.start} magnetic={0.3} />
-          <a className="btn btn--line" {...anchor('work')} data-magnetic="0.3">
-            <Roll text={t.hero.explore} />
-          </a>
+      <div className="hero-stage">
+        <div className="hero-lockup" role="img" aria-label="Prospect">
+          {/* the 3D star is drawn into this slot by the WebGL layer */}
+          <span className="hero-mark" />
+          <span className="hero-name">
+            <Wordmark className="hero-word" />
+          </span>
         </div>
-      </div>
-      <div className="hero-foot" aria-hidden="true">
-        <span className="hero-scroll">
-          <i />
-          {t.hero.scroll}
-        </span>
-        {finePointer && <span className="hero-hint">{t.hero.hint}</span>}
+        <div className="hero-copy">
+          <h1 className="hero-title" id="hero-title" data-cursor="">
+            {t.hero.title.join(' ')}
+          </h1>
+          <p className="hero-sub" data-cursor="">
+            {t.hero.sub}
+          </p>
+          <div className="hero-ctas">
+            <WaLink placement="hero" label={t.hero.start} magnetic={0.3} />
+            <a className="btn btn--line" {...anchor('work')} data-magnetic="0.3">
+              <Roll text={t.hero.explore} />
+            </a>
+          </div>
+        </div>
+        <div className="hero-foot" aria-hidden="true">
+          <span className="hero-scroll">
+            <i />
+            {t.hero.scroll}
+          </span>
+          {finePointer && <span className="hero-hint">{t.hero.hint}</span>}
+        </div>
       </div>
     </section>
   )

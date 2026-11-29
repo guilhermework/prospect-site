@@ -130,7 +130,8 @@ export class Universe {
   private disposables: { dispose(): void }[] = []
   private n: number
   private height: number
-  private tmp = { a: pose(), b: pose(), c: pose(), d: pose(), e: new THREE.Euler(), v: new THREE.Vector3() }
+  private tmp = { a: pose(), b: pose(), c: pose(), d: pose(), l: pose(), e: new THREE.Euler(), v: new THREE.Vector3() }
+  private logoNow = 1
   private camPos = new THREE.Vector3(0, -0.3, 11)
   private camLook = new THREE.Vector3()
   private groupX = 0
@@ -409,6 +410,15 @@ export class Universe {
     out.s = this.taper(sl.t) * (1 + sl.hover * 0.06)
   }
 
+  /** Every plate stacked flat toward the camera: together they read as the Prospect star. */
+  private logoPose(sl: Slice, out: Pose) {
+    // the white core plate sits in front, the chrome plates echo behind it in depth
+    const depth = sl.kind === 'core' ? 0 : 1 - sl.t
+    out.p.set(0, 0, 0.3 - depth * 0.9)
+    out.q.identity()
+    out.s = 1
+  }
+
   private debrisPose(sl: Slice, out: Pose) {
     const { e } = this.tmp
     const [r0, r1, r2, r3, r4, r5, r6] = sl.r
@@ -471,7 +481,9 @@ export class Universe {
     if (halfRate) this.frameTimes.length = 0
     else this.adapt(raw)
 
-    const { a, b, c, d } = this.tmp
+    const { a, b, c, d, l } = this.tmp
+    const logo = easeInOut(clamp01(S.logo))
+    this.logoNow = logo
     const explode = easeInOut(clamp01(Math.max(S.explode, 1 - S.assemble)))
     const pm = easeInOut(clamp01(S.processMix))
     const stage = Math.min(Math.max(S.stage, 0), 3)
@@ -495,6 +507,11 @@ export class Universe {
     for (const sl of this.slices) {
       sl.hover += ((S.hovered === sl.i ? 1 : 0) - sl.hover) * easeK(0.09)
       this.heroPose(sl, a, follow)
+      if (logo > 0) {
+        // the star opens floor by floor: the plates nearest the top leave the stack first
+        this.logoPose(sl, l)
+        this.mix(a, l, smooth(0, 1, logo * 1.6 - (1 - sl.t) * 0.6))
+      }
       if (explode > 0) {
         this.debrisPose(sl, b)
         this.mix(a, b, explode)
@@ -524,7 +541,9 @@ export class Universe {
 
     // group placement: the structure only lives inside the free area each section measured
     const zMul = this.zMul()
-    const hero = this.fit(S.heroBox, 11 * zMul)
+    const tower = this.fit(S.heroBox, 11 * zMul)
+    const mark = this.fitMark(S.logoBox, 11 * zMul)
+    const hero = { x: lerp(tower.x, mark.x, logo), y: lerp(tower.y, mark.y, logo), s: lerp(tower.s, mark.s, logo) }
     const proc = this.fit(S.procBox, 11.2 * zMul)
     const near = (n: number) => Math.max(0, 1 - Math.abs(stage - n))
     // the grid (stage 1) and the exploded scaffold (stage 2) are larger than the tower
@@ -536,16 +555,17 @@ export class Universe {
     this.groupS = lerp(this.groupS, lerp(lerp(hero.s, 1, explode), procS, pm), easeK(0.06))
     this.group.position.set(this.groupX, this.groupY, 0)
     this.group.scale.setScalar(this.groupS)
-    const rotHero = 0.35 + S.spin + S.px * 0.4 * follow
+    const rotHero = lerp(0.35 + S.spin + S.px * 0.4 * follow, S.spin + S.px * 0.3 * follow, logo)
     const rotProcess = S.px * 0.12 + (stage > 2 ? (stage - 2) * 0.9 : 0)
     this.group.rotation.y = lerp(this.group.rotation.y, lerp(rotHero, rotProcess, pm), easeK(0.045))
     // lean the tower toward the camera so the star floor plates read from above
-    const lean = lerp(0.4 - S.py * 0.08 * follow, pm * smooth(1.6, 2.4, stage) * 0.28, pm)
+    const leanHero = lerp(0.4 - S.py * 0.08 * follow, -S.py * 0.22 * follow, logo)
+    const lean = lerp(leanHero, pm * smooth(1.6, 2.4, stage) * 0.28, pm)
     this.group.rotation.x = lerp(this.group.rotation.x, lean, easeK(0.045))
 
     // beams: scaffolding in hero and during construction
     const beamVis = (1 - explode) * (1 - pm) + pm * smooth(1.45, 2.25, stage)
-    const bv = beamVis * (1 - conv)
+    const bv = beamVis * (1 - conv) * (1 - logo)
     for (const bm of this.beams) {
       bm.scale.y = Math.max(0.0001, bm.userData.h * bv)
       bm.visible = bv > 0.01
@@ -597,7 +617,7 @@ export class Universe {
   }
 
   private updateFrames(explode: number, pm: number, conv: number) {
-    const hide = (1 - pm) * (1 - conv)
+    const hide = (1 - pm) * (1 - conv) * (1 - this.logoNow)
     const camZ = this.camPos.z
     const visH = 2 * camZ * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))
     const visW = visH * this.camera.aspect
@@ -643,6 +663,17 @@ export class Universe {
       x: (box.x - 0.5) * visW,
       y: 0.1 + (0.5 - box.y) * visH,
       s: Math.max(0.2, Math.min(max, (box.w * visW) / wide, (box.h * visH) / tall)),
+    }
+  }
+
+  /** World position and scale that make the flat star (3.3 × 3.58 units) fill a screen box. */
+  private fitMark(box: Box, z: number) {
+    const visH = 2 * z * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))
+    const visW = visH * this.camera.aspect
+    return {
+      x: (box.x - 0.5) * visW,
+      y: 0.1 + (0.5 - box.y) * visH,
+      s: Math.max(0.05, Math.min((box.w * visW) / 3.3, (box.h * visH) / 3.58)),
     }
   }
 
