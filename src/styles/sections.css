@@ -274,15 +274,15 @@
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: var(--white);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
 }
 
 .sc-ind li.is-active button,
 .sc-ind button:hover {
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--accent);
+  border-color: rgba(255, 90, 31, 0.6);
 }
 
 .sc-ind li.is-active i {
@@ -941,7 +941,7 @@ canvas.liquid {
 }
 
 .proc-step.is-active {
-  border-top-color: var(--white);
+  border-top-color: var(--accent);
 }
 
 .proc-num {
@@ -951,7 +951,7 @@ canvas.liquid {
   font-stretch: 70%;
   line-height: 0.9;
   letter-spacing: -0.04em;
-  color: var(--white);
+  color: var(--accent);
 }
 
 .proc-name {

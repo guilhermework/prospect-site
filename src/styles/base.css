@@ -9,6 +9,7 @@
   --white: #ffffff;
   --off: #f2f2f2;
   --muted: #929292;
+  --accent: #ff5a1f;
   --line: rgba(255, 255, 255, 0.12);
 
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
@@ -96,12 +97,12 @@ svg {
 }
 
 ::selection {
-  background: var(--white);
+  background: var(--accent);
   color: var(--bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--white);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -207,14 +208,14 @@ main,
 }
 
 .btn--solid {
-  background: var(--white);
+  background: var(--accent);
   color: var(--bg);
-  border-color: var(--white);
+  border-color: var(--accent);
 }
 
 .btn--solid:hover {
   background: transparent;
-  color: var(--white);
+  color: var(--accent);
 }
 
 .btn--line {
@@ -223,9 +224,9 @@ main,
 }
 
 .btn--line:hover {
-  background: var(--white);
+  background: var(--accent);
   color: var(--bg);
-  border-color: var(--white);
+  border-color: var(--accent);
 }
 
 .btn--big {
@@ -316,7 +317,7 @@ a:focus-visible .roll::after {
 
 .lang button[aria-pressed='true'],
 .lang button:hover {
-  color: var(--white);
+  color: var(--accent);
 }
 
 .lang button[aria-pressed='true'] {
@@ -560,7 +561,7 @@ a:focus-visible .roll::after {
 }
 
 .menu-foot a:hover {
-  color: var(--white);
+  color: var(--accent);
 }
 
 /* phones on their side: the four links must clear the header and the footer */
@@ -645,8 +646,8 @@ a:focus-visible .roll::after {
   margin: 20px 0 0 18px;
   padding: 0 12px;
   border-radius: 28px;
-  background: var(--white);
-  border-color: var(--white);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--bg);
   mix-blend-mode: normal;
   transition:
@@ -746,7 +747,7 @@ a:focus-visible .roll::after {
 .pl-bar i {
   display: block;
   height: 100%;
-  background: var(--white);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
 }
