@@ -18,6 +18,22 @@ Edit `site.config.json`:
   skips `sitemap.xml` and absolute canonical / Open Graph URLs (it warns you).
 - `whatsapp` / `whatsappDisplay` — the number every WhatsApp button opens.
 
+## The idea form (footer)
+
+The visitor types an idea, name and WhatsApp number; `api/idea.js` (a Vercel function) sends
+it as a WhatsApp message to the studio's number (`whatsapp` in `site.config.json`, or
+`WHATSAPP_TO`). It needs a messaging provider, set as environment variables in the Vercel
+project (Settings → Environment Variables). Pick one:
+
+| provider | variables |
+|---|---|
+| Meta WhatsApp Cloud API (official) | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, and ideally `WHATSAPP_TEMPLATE` (+ `WHATSAPP_TEMPLATE_LANG`, default `pt_BR`): an approved template whose body is one variable `{{1}}`. Without a template, WhatsApp only delivers plain text within 24 h of the studio's number last writing to the business number. |
+| CallMeBot (free, unofficial) | `CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY` — only reaches the phone that activated the key. |
+
+Until one is set the endpoint answers 503 and the form offers a "send on WhatsApp" button
+with the idea pre-filled, so nothing the visitor typed is lost. Locally, `npm run dev` serves
+the same function; put the variables in the shell before starting it.
+
 ## Content the business still has to provide
 
 All of it lives in `site.config.json`. **Never fill these with made-up values.** An empty
