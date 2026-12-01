@@ -91,8 +91,34 @@ function seo(): Plugin {
   }
 }
 
+/** `npm run dev` has no Vercel runtime: serve api/idea.js through Vite so the form works locally. */
+function devApi(): Plugin {
+  return {
+    name: 'prospect-dev-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/idea', async (req, res) => {
+        let raw = ''
+        for await (const chunk of req) raw += chunk
+        const out = Object.assign(res, {
+          status(code: number) {
+            res.statusCode = code
+            return out
+          },
+          json(body: unknown) {
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify(body))
+          },
+        })
+        const { default: handler } = await server.ssrLoadModule('/api/idea.js')
+        await handler(Object.assign(req, { body: raw }), out)
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), seo()],
+  plugins: [react(), seo(), devApi()],
   build: {
     target: 'es2022',
     rollupOptions: {

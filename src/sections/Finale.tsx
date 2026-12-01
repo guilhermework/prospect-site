@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Lockup } from '../brand/Logo'
+import { IdeaForm } from '../components/IdeaForm'
 import { ContactLinks, LangToggle, SECTIONS } from '../components/Nav'
 import { Roll } from '../components/Roll'
 import { WaLink } from '../components/WhatsApp'
@@ -89,6 +90,16 @@ export function Footer() {
   return (
     <footer className="foot">
       <span className="foot-line" aria-hidden="true" />
+      <section className="idea" id="idea" aria-labelledby="idea-title">
+        <div className="idea-head">
+          <p className="idea-label">{t.idea.label}</p>
+          <h2 className="idea-title" id="idea-title">
+            {t.idea.title}
+          </h2>
+          <p className="idea-sub">{t.idea.sub}</p>
+        </div>
+        <IdeaForm />
+      </section>
       <div className="foot-grid">
         <div className="foot-brand">
           <p>{t.footer.tagline}</p>

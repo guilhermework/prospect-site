@@ -5,7 +5,7 @@
  */
 type Data = Record<string, string>
 
-export function track(event: 'whatsapp_click', data: Data) {
+export function track(event: 'whatsapp_click' | 'idea_sent', data: Data) {
   const w = window as Window & { dataLayer?: unknown[] }
   ;(w.dataLayer ??= []).push({ event, ...data })
   window.dispatchEvent(new CustomEvent(`prospect:${event}`, { detail: data }))
