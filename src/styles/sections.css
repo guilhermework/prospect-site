@@ -1434,14 +1434,6 @@ canvas.liquid {
   color: #ff9d9d;
 }
 
-.idea-trap {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
 .idea-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1452,6 +1444,18 @@ canvas.liquid {
 .idea-actions .btn:disabled {
   opacity: 0.6;
   pointer-events: none;
+}
+
+.idea-status {
+  font-size: var(--fs-s);
+  line-height: 1.6;
+  color: #d6d6d6;
+}
+
+.idea-status a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .idea-note {
@@ -1465,24 +1469,6 @@ canvas.liquid {
   text-underline-offset: 0.2em;
 }
 
-.idea-fail {
-  display: grid;
-  gap: 1rem;
-  justify-items: start;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid rgba(255, 138, 138, 0.5);
-  color: #ffd0d0;
-}
-
-.idea-done {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-  justify-items: start;
-  font-size: var(--fs-l);
-  color: var(--white);
-}
-
 @media (min-width: 900px) {
   .idea {
     grid-template-columns: 2fr 3fr;
@@ -1492,8 +1478,7 @@ canvas.liquid {
     grid-template-columns: 1fr 1fr;
   }
   .idea-field--wide,
-  .idea-actions,
-  .idea-fail {
+  .idea-actions {
     grid-column: 1 / -1;
   }
 }
