@@ -75,7 +75,11 @@ perfis são da mesma empresa. Só coloque perfis que existem.
 
 ## Regras que valem para o site
 
-- Títulos até 60 caracteres, com “Prospect” na frente. Descrições de 70 a 160.
+- Títulos até 60 caracteres. Na home, “Prospect” na frente; nas páginas de serviço, a
+  palavra-chave na frente e “| Prospect” no fim. Descrições de 70 a 160.
+- Páginas de serviço ficam em `servicos/` como HTML puro. Para mudar um texto, edite o
+  arquivo da página. Uma página nova em `servicos/` entra sozinha no build e no sitemap;
+  acrescente o link dela no rodapé (`servicePages` em `src/i18n.tsx`) e nas outras páginas.
 - Cada página importante tem um endereço próprio, um canonical e uma única manchete (H1).
 - Mudou um endereço? Redirecione (301) em vez de deixar o antigo responder.
 - Nunca preencha dados da empresa com valores inventados (e-mail, endereço, prazos, preço).

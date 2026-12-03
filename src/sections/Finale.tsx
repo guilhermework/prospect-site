@@ -121,6 +121,18 @@ export function Footer() {
             ))}
           </ul>
         </nav>
+        <nav aria-label={t.footer.services}>
+          <h2 className="foot-h">{t.footer.services}</h2>
+          <ul>
+            {[{ label: t.footer.allServices, href: '/servicos' }, ...t.footer.servicePages].map((p) => (
+              <li key={p.href}>
+                <a href={p.href} hrefLang="pt-BR">
+                  <Roll text={p.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div>
           <h2 className="foot-h">{t.nav.lang}</h2>
           <LangToggle />

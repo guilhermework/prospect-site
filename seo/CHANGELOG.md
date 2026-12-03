@@ -20,3 +20,8 @@ ajuda a saber o que foi feito antes.
   `sitemap.xml` enviado e processado (3 páginas), indexação pedida para `/` e `/en`.
   Na inspeção, as duas páginas ainda estavam fora do Google (“O URL não está no Google”).
 - Descrição da página de privacidade reduzida para menos de 160 caracteres.
+- Páginas de serviço em HTML puro (sem 3D, leves e lidas por qualquer robô): `/servicos`,
+  `/servicos/criacao-de-sites`, `/landing-pages`, `/sistemas-sob-medida`, `/identidade-visual`,
+  `/marketing-digital` e `/anuncios`. Cada uma com título, descrição, H1 com a palavra-chave,
+  dados estruturados (Service, BreadcrumbList, FAQPage) e links entre si.
+  Entraram no sitemap e numa coluna “Serviços” no rodapé da home.
