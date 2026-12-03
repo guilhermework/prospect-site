@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Prospect — O poder de prender a atenção</title>
+<style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Serif;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Bodoni;src:url(assets/fonts/bodoni-moda-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Italiana;src:url(assets/fonts/italiana-latin-400-normal.woff2)}
+@font-face{font-family:Michroma;src:url(assets/fonts/michroma-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0}
+.t{position:absolute;white-space:nowrap;color:#f2f2f2;visibility:hidden;line-height:1}
+#txt{position:absolute;inset:0}
+.t{perspective:1400px}
+.w{display:inline-block;transform-style:preserve-3d;margin-right:.26em}.w:last-child{margin-right:0}
+.ch{display:inline-block;transform-origin:50% 80%;white-space:pre}
+.dot{width:.125em;height:.125em;border-radius:50%;background:#ff5a1f;margin-left:.05em}
+.serif .dot{width:.1em;height:.1em;margin-left:.06em}
+.h2{position:absolute;left:0;top:0}
+.t u{position:absolute;left:100%;top:0;margin-left:.04em;text-decoration:none;color:#ff5a1f;opacity:0;clip-path:inset(-20% -20% 29% -20%);transform-origin:50% 80%}
+.t b{position:absolute;left:0;height:3px;background:#ff5a1f;top:56%;width:100%}
+#dot{position:absolute;border-radius:50%}
+.sans{font-family:Archivo;font-weight:560;letter-spacing:-.025em}
+.serif{font-family:Serif;font-style:italic;letter-spacing:-.02em}
+.c{left:0;width:1080px;text-align:center}
+.or{color:#ff5a1f}
+</style>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="txt"></div></div>
+<script src="logo.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.js"}}</script>
+<script type="module" src="film.js"></script>

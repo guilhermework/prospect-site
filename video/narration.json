@@ -1,0 +1,20 @@
+{
+  "rate": "1.22",
+  "pitch": "default",
+  "lines": [
+    { "id": "s1", "text": "Esse é o Tiago. O negócio dele funciona, mas o lucro vem caindo, e ele não sabe por onde começar.",
+      "ssml": "Esse é o Tiago.<break time='250ms'/> O negócio dele funciona, mas o lucro vem caindo,<break time='120ms'/> e ele não sabe por onde começar." },
+    { "id": "s2", "text": "Ele tentou fazer anúncio, mudou o site, postou todo dia. Nada mudou de verdade.",
+      "ssml": "Ele tentou fazer anúncio,<break time='150ms'/> mudou o site,<break time='150ms'/> postou todo dia.<break time='450ms'/> Nada mudou de verdade." },
+    { "id": "s3", "text": "A estrela é a Prospect. Ela começa entendendo o que está travando o negócio antes de mexer em qualquer coisa.",
+      "ssml": "A estrela é a Prospect.<break time='250ms'/> Ela começa entendendo o que está travando o negócio, antes de mexer em qualquer coisa." },
+    { "id": "s4", "text": "Ela cuida do site, leva o tráfego pago para o público certo e acompanha o marketing para o lucro voltar a crescer.",
+      "ssml": "Ela cuida do site,<break time='150ms'/> leva o tráfego pago para o público certo,<break time='100ms'/> e acompanha o marketing para o lucro voltar a crescer." },
+    { "id": "s5", "text": "E tem gente que quer investir num negócio, mas não sabe por onde começar. A gente também ajuda a encontrar esse caminho.",
+      "ssml": "E tem gente que quer investir num negócio, mas não sabe por onde começar.<break time='300ms'/> A gente também ajuda a encontrar esse caminho." },
+    { "id": "s6", "text": "O Tiago não precisou virar especialista em tudo. Só precisou da pessoa certa do lado dele.",
+      "ssml": "O Tiago não precisou virar especialista em tudo.<break time='300ms'/> Só precisou da pessoa certa do lado dele." },
+    { "id": "s7", "text": "Se o seu negócio está parado, ou você quer investir e não sabe por onde começar, fala com a gente pelo link da bio.",
+      "ssml": "Se o seu negócio está parado,<break time='120ms'/> ou você quer investir e não sabe por onde começar,<break time='150ms'/> fala com a gente pelo link da bio." }
+  ]
+}
