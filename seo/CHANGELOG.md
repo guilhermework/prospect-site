@@ -31,3 +31,11 @@ ajuda a saber o que foi feito antes.
   para as 6 páginas de serviço, que ainda não estavam.
 - Instagram `@prospect.work` ligado ao site: `sameAs` nos dados estruturados da home e de `/en`,
   link nos contatos da home e no rodapé das páginas de serviço.
+- Página local `/servicos/agencia-de-marketing-valparaiso-de-goias` e 8 páginas de site por
+  segmento (`/servicos/site-para-...`: construtora, imobiliária, barbearia, restaurante, clínica
+  de estética, academia, concessionária, loja de roupas), cada uma baseada num conceito da vitrine
+  e marcada como conceito com marca fictícia.
+- Dados estruturados da empresa com a cidade (Valparaíso de Goiás, GO) e área de atendimento Brasil.
+  Rodapé da home cita a cidade e ganhou links para os segmentos e para a página local.
+- Textos de todas as páginas de `servicos/` passam a ser gerados por `seo/gerar-paginas.mjs`
+  (`npm run seo:paginas`).

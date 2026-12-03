@@ -241,3 +241,8 @@ footer nav a {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
