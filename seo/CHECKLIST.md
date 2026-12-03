@@ -20,7 +20,8 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 - [x] Enviar `https://prospectwork.com.br/sitemap.xml` no Search Console (processado, 3 páginas)
 - [x] Pedir indexação de `/` e `/en` no Search Console (03/12/2026)
 - [x] Colar o código de verificação do Google em `site.config.json` → `verification.google`
-- [ ] Conferir em 3 a 7 dias, na Inspeção de URL, se `/` e `/en` já estão “no Google”
+- [x] Home no Google (confirmado na Inspeção de URL)
+- [ ] Conferir `/en` e as 6 páginas de serviço na Inspeção de URL em 3 a 7 dias
 - [ ] Criar ou revisar o perfil da empresa no Google (Google Business Profile)
 - [ ] Preencher `social` em `site.config.json` com os perfis que existem (Instagram, LinkedIn, Behance, TikTok, Facebook)
 - [ ] Usar o mesmo nome “Prospect” e o link do site em todos os perfis
