@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { MouseEvent } from 'react'
 import { finePointer, reducedMotion } from './env'
+import { isSubpage } from './page'
 
 gsap.registerPlugin(ScrollTrigger)
 // phone browsers resize the viewport when the address bar collapses; don't recompute pins for that
@@ -87,8 +88,14 @@ export function scrollToSection(id: string, { instant = false, push = true } = {
   el.focus({ preventScroll: true })
 }
 
-/** Props for an in-page link: a real href, smooth scroll, and the hash kept in the URL. */
-export const anchor = (id: string) => ({
+/**
+ * Props for an in-page link: a real href, smooth scroll, and the hash kept in the URL.
+ * On a service page, a section that only exists on the home is a link to the home.
+ */
+export const anchor = (id: string) =>
+  isSubpage && !document.getElementById(id) ? { href: id === 'top' ? '/' : `/#${id}` } : inPage(id)
+
+const inPage = (id: string) => ({
   href: `#${id}`,
   onClick: (e: MouseEvent) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return

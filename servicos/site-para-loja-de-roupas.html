@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Site para loja de roupas e marcas de moda | Prospect</title>
     <meta name="description" content="Site para loja de roupas e marcas de moda com coleções, lookbook e ligação com o Instagram e o TikTok. Veja o conceito SOMBRA, criado pela Prospect." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -93,77 +93,107 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/src/styles/service.css" />
+    <link rel="stylesheet" href="/src/styles/subpage.css" />
   </head>
-  <body>
-    <header class="bar">
+  <body data-page="sub">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div id="nav-root"></div>
+    <header class="bar static-chrome">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
-    <main>
-      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li aria-current="page">Site para loja de roupas e moda</li>
-        </ol>
-      </nav>
-
-      <h1>Site para loja de roupas e marcas de moda</h1>
-      <p class="lead">Em moda, a imagem vende. O site da marca precisa ter a mesma força visual das redes sociais e mostrar a coleção do jeito que ela merece.</p>
-
-      <h2>O que o site precisa ter</h2>
-      <ul class="list">
-        <li><strong>Coleções</strong> com fotos que mostram o caimento e os detalhes.</li>
-        <li><strong>Lookbook</strong> para contar o conceito de cada coleção.</li>
-        <li><strong>Ligação com o Instagram e o TikTok</strong>, onde a marca já conversa com o público.</li>
-        <li><strong>Um caminho claro para comprar</strong> ou falar com a loja.</li>
-      </ul>
-      <p>Se você quer vender direto pelo site, conte na conversa inicial: isso muda o projeto.</p>
-
-      <h2>O conceito SOMBRA</h2>
-      <p>Para mostrar como seria o site de uma marca de moda, a Prospect criou o conceito <strong>SOMBRA</strong>. A página abre com a frase “Estilo que transcende.” e o botão principal é “Ver coleção”. A coleção é a chamada principal, porque em moda é a peça que faz a venda.</p>
-      <p class="note">SOMBRA é uma marca fictícia. É um conceito demonstrativo, não um cliente.</p>
-      <img class="photo" src="/showcase/fashion-2.webp" srcset="/showcase/fashion-2-sm.webp 800w, /showcase/fashion-2.webp 1600w" sizes="(min-width: 44rem) 41.5rem, 100vw" alt="" width="1600" height="1067" />
-
-      <h2>Feito com a sua identidade</h2>
-      <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>
-
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li><strong>Descoberta.</strong> Entender o negócio, seus objetivos, público e desafios.</li>
-        <li><strong>Estratégia.</strong> Definir a direção, a estrutura, o design e a experiência.</li>
-        <li><strong>Desenvolvimento.</strong> Construir, testar, refinar e implementar a solução.</li>
-        <li><strong>Lançamento.</strong> Entregar e preparar o projeto para crescer.</li>
-      </ol>
-
-      <h2>Perguntas frequentes</h2>
-      <h3>O site pode ter a mesma identidade das redes sociais?</h3>
-      <p>Sim. A Prospect cuida da identidade visual do site, do Instagram e do TikTok.</p>
-      <h3>Vocês atendem marcas de moda de outras cidades?</h3>
-      <p>Sim. A Prospect fica em Valparaíso de Goiás e atende o Brasil todo. A conversa começa pelo WhatsApp.</p>
-      <h3>SOMBRA é um cliente da Prospect?</h3>
-      <p>Não. SOMBRA é uma marca fictícia, criada pela Prospect como conceito demonstrativo para mostrar o que pode construir.</p>
-
-      <section class="cta">
-        <h2>Vamos conversar sobre o seu projeto</h2>
-        <p>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
-        <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20um%20site%20para%20a%20minha%20marca%20de%20roupas." rel="noopener noreferrer">Iniciar um projeto</a>
+    <main id="main" class="sp">
+      <section class="sp-hero" id="top">
+        <nav class="crumbs" aria-label="Você está em" data-reveal>
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href="/servicos">Serviços</a></li>
+            <li aria-current="page">Site para loja de roupas e moda</li>
+          </ol>
+        </nav>
+        <h1 class="sp-title">Site para loja de roupas e marcas de moda</h1>
+        <p class="sp-lead" data-reveal>Em moda, a imagem vende. O site da marca precisa ter a mesma força visual das redes sociais e mostrar a coleção do jeito que ela merece.</p>
+        <div class="sp-ctas" data-reveal>
+          <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20um%20site%20para%20a%20minha%20marca%20de%20roupas." rel="noopener noreferrer">Iniciar um projeto</a>
+          <a class="btn btn--line" href="#saiba-mais">Saiba mais</a>
+        </div>
       </section>
-
-      <h2>Sites para outros segmentos</h2>
-      <ul class="cards">
-        <li><a href="/servicos/site-para-construtora"><strong>Site para construtora e arquitetura</strong><span>Portfólio de obras e projetos, com pedido de orçamento.</span></a></li>
-        <li><a href="/servicos/site-para-imobiliaria"><strong>Site para imobiliária</strong><span>Busca de imóveis, página de cada imóvel e contato direto.</span></a></li>
-        <li><a href="/servicos/site-para-barbearia"><strong>Site para barbearia</strong><span>Agendamento à vista, serviços, fotos e endereço.</span></a></li>
-        <li><a href="/servicos/site-para-restaurante"><strong>Site para restaurante</strong><span>Cardápio no celular, reservas, fotos e endereço.</span></a></li>
-        <li><a href="/servicos/site-para-clinica-de-estetica"><strong>Site para clínica de estética</strong><span>Procedimentos, profissionais e agendamento de avaliação.</span></a></li>
-        <li><a href="/servicos/site-para-academia"><strong>Site para academia</strong><span>Modalidades, horários, planos e aula experimental.</span></a></li>
-        <li><a href="/servicos/site-para-concessionaria"><strong>Site para concessionária e loja de veículos</strong><span>Estoque, ficha de cada veículo e test drive.</span></a></li>
-      </ul>
+      <figure class="sp-plate" aria-hidden="true">
+        <img src="/showcase/fashion-2.webp" srcset="/showcase/fashion-2-sm.webp 800w, /showcase/fashion-2.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async" data-liquid="" />
+        <span class="svc-shutter"></span>
+      </figure>
+      <section class="sp-sec" id="saiba-mais">
+        <h2>O que o site precisa ter</h2>
+        <div class="sp-body" data-reveal>
+          <ul class="sp-list">
+          <li><strong>Coleções</strong> com fotos que mostram o caimento e os detalhes.</li>
+          <li><strong>Lookbook</strong> para contar o conceito de cada coleção.</li>
+          <li><strong>Ligação com o Instagram e o TikTok</strong>, onde a marca já conversa com o público.</li>
+          <li><strong>Um caminho claro para comprar</strong> ou falar com a loja.</li>
+          </ul>
+          <p>Se você quer vender direto pelo site, conte na conversa inicial: isso muda o projeto.</p>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>O conceito SOMBRA</h2>
+        <div class="sp-body" data-reveal>
+          <p>Para mostrar como seria o site de uma marca de moda, a Prospect criou o conceito <strong>SOMBRA</strong>. A página abre com a frase “Estilo que transcende.” e o botão principal é “Ver coleção”. A coleção é a chamada principal, porque em moda é a peça que faz a venda.</p>
+          <p class="note">SOMBRA é uma marca fictícia. É um conceito demonstrativo, não um cliente.</p>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>Feito com a sua identidade</h2>
+        <div class="sp-body" data-reveal>
+          <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>
+        </div>
+      </section>
+      <section class="sp-sec sp-sec--wide">
+        <h2>Como funciona</h2>
+        <ol class="sp-steps" data-reveal>
+          <li><strong>Descoberta</strong>Entender o negócio, seus objetivos, público e desafios.</li>
+          <li><strong>Estratégia</strong>Definir a direção, a estrutura, o design e a experiência.</li>
+          <li><strong>Desenvolvimento</strong>Construir, testar, refinar e implementar a solução.</li>
+          <li><strong>Lançamento</strong>Entregar e preparar o projeto para crescer.</li>
+        </ol>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div data-reveal>
+          <details>
+            <summary>O site pode ter a mesma identidade das redes sociais?</summary>
+            <p>Sim. A Prospect cuida da identidade visual do site, do Instagram e do TikTok.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem marcas de moda de outras cidades?</summary>
+            <p>Sim. A Prospect fica em Valparaíso de Goiás e atende o Brasil todo. A conversa começa pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>SOMBRA é um cliente da Prospect?</summary>
+            <p>Não. SOMBRA é uma marca fictícia, criada pela Prospect como conceito demonstrativo para mostrar o que pode construir.</p>
+          </details>
+        </div>
+      </section>
+      <section class="fin sp-cta" aria-labelledby="cta-title">
+        <h2 class="fin-title" id="cta-title">Vamos conversar sobre o seu projeto.</h2>
+        <p class="fin-sub" data-reveal>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
+        <a class="btn btn--solid btn--big" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20um%20site%20para%20a%20minha%20marca%20de%20roupas." rel="noopener noreferrer" data-reveal>Iniciar um projeto</a>
+      </section>
+      <section class="sp-sec">
+        <h2>Sites para outros segmentos</h2>
+        <ul class="sp-links">
+          <li><a href="/servicos/site-para-construtora"><strong>Site para construtora e arquitetura</strong><span>Portfólio de obras e projetos, com pedido de orçamento.</span></a></li>
+          <li><a href="/servicos/site-para-imobiliaria"><strong>Site para imobiliária</strong><span>Busca de imóveis, página de cada imóvel e contato direto.</span></a></li>
+          <li><a href="/servicos/site-para-barbearia"><strong>Site para barbearia</strong><span>Agendamento à vista, serviços, fotos e endereço.</span></a></li>
+          <li><a href="/servicos/site-para-restaurante"><strong>Site para restaurante</strong><span>Cardápio no celular, reservas, fotos e endereço.</span></a></li>
+          <li><a href="/servicos/site-para-clinica-de-estetica"><strong>Site para clínica de estética</strong><span>Procedimentos, profissionais e agendamento de avaliação.</span></a></li>
+          <li><a href="/servicos/site-para-academia"><strong>Site para academia</strong><span>Modalidades, horários, planos e aula experimental.</span></a></li>
+          <li><a href="/servicos/site-para-concessionaria"><strong>Site para concessionária e loja de veículos</strong><span>Estoque, ficha de cada veículo e test drive.</span></a></li>
+        </ul>
+      </section>
     </main>
 
-    <footer>
+    <div id="foot-root"></div>
+    <footer class="sp-static-foot static-chrome">
       <nav aria-label="Serviços">
         <a href="/servicos">Serviços</a>
         <a href="/servicos/criacao-de-sites">Criação de sites</a>
@@ -183,5 +213,6 @@
       </nav>
       <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
+    <script type="module" src="/src/subpage.tsx"></script>
   </body>
 </html>

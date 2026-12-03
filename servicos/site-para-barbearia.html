@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Site para barbearia | Prospect</title>
     <meta name="description" content="Site para barbearia com botão de agendar sempre à vista, serviços, fotos do espaço, endereço e horário. Veja o conceito OFÍCIO, criado pela Prospect." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -93,77 +93,107 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/src/styles/service.css" />
+    <link rel="stylesheet" href="/src/styles/subpage.css" />
   </head>
-  <body>
-    <header class="bar">
+  <body data-page="sub">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div id="nav-root"></div>
+    <header class="bar static-chrome">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
-    <main>
-      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li aria-current="page">Site para barbearia</li>
-        </ol>
-      </nav>
-
-      <h1>Site para barbearia</h1>
-      <p class="lead">Na barbearia, o site tem um trabalho principal: fazer a pessoa marcar o horário. Todo o resto, das fotos aos serviços, existe para chegar nesse botão.</p>
-
-      <h2>O que o site precisa ter</h2>
-      <ul class="list">
-        <li><strong>Botão de agendar à vista</strong> em qualquer tela, levando ao WhatsApp ou à agenda online da barbearia.</li>
-        <li><strong>Serviços</strong> apresentados com clareza.</li>
-        <li><strong>Fotos do espaço e dos cortes</strong>, que mostram o estilo da casa.</li>
-        <li><strong>Endereço, horário e mapa</strong> para quem vai pela primeira vez.</li>
-        <li><strong>Link para o Instagram</strong>, onde a barbearia mostra o dia a dia.</li>
-      </ul>
-
-      <h2>O conceito OFÍCIO</h2>
-      <p>Para mostrar como seria o site de uma barbearia, a Prospect criou o conceito <strong>OFÍCIO</strong>. A página abre com a frase “Mais que um corte.” e o botão principal é “Agendar horário”. O agendamento é o botão principal, do primeiro ao último momento da página.</p>
-      <p class="note">OFÍCIO é uma marca fictícia. É um conceito demonstrativo, não um cliente.</p>
-      <img class="photo" src="/showcase/barber-1.webp" srcset="/showcase/barber-1-sm.webp 800w, /showcase/barber-1.webp 1600w" sizes="(min-width: 44rem) 41.5rem, 100vw" alt="" width="1600" height="1067" />
-
-      <h2>Feito com a sua identidade</h2>
-      <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>
-
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li><strong>Descoberta.</strong> Entender o negócio, seus objetivos, público e desafios.</li>
-        <li><strong>Estratégia.</strong> Definir a direção, a estrutura, o design e a experiência.</li>
-        <li><strong>Desenvolvimento.</strong> Construir, testar, refinar e implementar a solução.</li>
-        <li><strong>Lançamento.</strong> Entregar e preparar o projeto para crescer.</li>
-      </ol>
-
-      <h2>Perguntas frequentes</h2>
-      <h3>O site pode ter a mesma identidade do Instagram da barbearia?</h3>
-      <p>Sim. A Prospect cuida da identidade visual do site e das redes sociais.</p>
-      <h3>Vocês atendem barbearias de outras cidades?</h3>
-      <p>Sim. A Prospect fica em Valparaíso de Goiás e atende o Brasil todo. A conversa começa pelo WhatsApp.</p>
-      <h3>OFÍCIO é um cliente da Prospect?</h3>
-      <p>Não. OFÍCIO é uma marca fictícia, criada pela Prospect como conceito demonstrativo para mostrar o que pode construir.</p>
-
-      <section class="cta">
-        <h2>Vamos conversar sobre o seu projeto</h2>
-        <p>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
-        <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20um%20site%20para%20a%20minha%20barbearia." rel="noopener noreferrer">Iniciar um projeto</a>
+    <main id="main" class="sp">
+      <section class="sp-hero" id="top">
+        <nav class="crumbs" aria-label="Você está em" data-reveal>
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href="/servicos">Serviços</a></li>
+            <li aria-current="page">Site para barbearia</li>
+          </ol>
+        </nav>
+        <h1 class="sp-title">Site para barbearia</h1>
+        <p class="sp-lead" data-reveal>Na barbearia, o site tem um trabalho principal: fazer a pessoa marcar o horário. Todo o resto, das fotos aos serviços, existe para chegar nesse botão.</p>
+        <div class="sp-ctas" data-reveal>
+          <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20um%20site%20para%20a%20minha%20barbearia." rel="noopener noreferrer">Iniciar um projeto</a>
+          <a class="btn btn--line" href="#saiba-mais">Saiba mais</a>
+        </div>
       </section>
-
-      <h2>Sites para outros segmentos</h2>
-      <ul class="cards">
-        <li><a href="/servicos/site-para-construtora"><strong>Site para construtora e arquitetura</strong><span>Portfólio de obras e projetos, com pedido de orçamento.</span></a></li>
-        <li><a href="/servicos/site-para-imobiliaria"><strong>Site para imobiliária</strong><span>Busca de imóveis, página de cada imóvel e contato direto.</span></a></li>
-        <li><a href="/servicos/site-para-restaurante"><strong>Site para restaurante</strong><span>Cardápio no celular, reservas, fotos e endereço.</span></a></li>
-        <li><a href="/servicos/site-para-clinica-de-estetica"><strong>Site para clínica de estética</strong><span>Procedimentos, profissionais e agendamento de avaliação.</span></a></li>
-        <li><a href="/servicos/site-para-academia"><strong>Site para academia</strong><span>Modalidades, horários, planos e aula experimental.</span></a></li>
-        <li><a href="/servicos/site-para-concessionaria"><strong>Site para concessionária e loja de veículos</strong><span>Estoque, ficha de cada veículo e test drive.</span></a></li>
-        <li><a href="/servicos/site-para-loja-de-roupas"><strong>Site para loja de roupas e moda</strong><span>Coleções, lookbook e a mesma identidade das redes.</span></a></li>
-      </ul>
+      <figure class="sp-plate" aria-hidden="true">
+        <img src="/showcase/barber-1.webp" srcset="/showcase/barber-1-sm.webp 800w, /showcase/barber-1.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async" data-liquid="" />
+        <span class="svc-shutter"></span>
+      </figure>
+      <section class="sp-sec" id="saiba-mais">
+        <h2>O que o site precisa ter</h2>
+        <div class="sp-body" data-reveal>
+          <ul class="sp-list">
+          <li><strong>Botão de agendar à vista</strong> em qualquer tela, levando ao WhatsApp ou à agenda online da barbearia.</li>
+          <li><strong>Serviços</strong> apresentados com clareza.</li>
+          <li><strong>Fotos do espaço e dos cortes</strong>, que mostram o estilo da casa.</li>
+          <li><strong>Endereço, horário e mapa</strong> para quem vai pela primeira vez.</li>
+          <li><strong>Link para o Instagram</strong>, onde a barbearia mostra o dia a dia.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>O conceito OFÍCIO</h2>
+        <div class="sp-body" data-reveal>
+          <p>Para mostrar como seria o site de uma barbearia, a Prospect criou o conceito <strong>OFÍCIO</strong>. A página abre com a frase “Mais que um corte.” e o botão principal é “Agendar horário”. O agendamento é o botão principal, do primeiro ao último momento da página.</p>
+          <p class="note">OFÍCIO é uma marca fictícia. É um conceito demonstrativo, não um cliente.</p>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>Feito com a sua identidade</h2>
+        <div class="sp-body" data-reveal>
+          <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>
+        </div>
+      </section>
+      <section class="sp-sec sp-sec--wide">
+        <h2>Como funciona</h2>
+        <ol class="sp-steps" data-reveal>
+          <li><strong>Descoberta</strong>Entender o negócio, seus objetivos, público e desafios.</li>
+          <li><strong>Estratégia</strong>Definir a direção, a estrutura, o design e a experiência.</li>
+          <li><strong>Desenvolvimento</strong>Construir, testar, refinar e implementar a solução.</li>
+          <li><strong>Lançamento</strong>Entregar e preparar o projeto para crescer.</li>
+        </ol>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div data-reveal>
+          <details>
+            <summary>O site pode ter a mesma identidade do Instagram da barbearia?</summary>
+            <p>Sim. A Prospect cuida da identidade visual do site e das redes sociais.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem barbearias de outras cidades?</summary>
+            <p>Sim. A Prospect fica em Valparaíso de Goiás e atende o Brasil todo. A conversa começa pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>OFÍCIO é um cliente da Prospect?</summary>
+            <p>Não. OFÍCIO é uma marca fictícia, criada pela Prospect como conceito demonstrativo para mostrar o que pode construir.</p>
+          </details>
+        </div>
+      </section>
+      <section class="fin sp-cta" aria-labelledby="cta-title">
+        <h2 class="fin-title" id="cta-title">Vamos conversar sobre o seu projeto.</h2>
+        <p class="fin-sub" data-reveal>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
+        <a class="btn btn--solid btn--big" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20um%20site%20para%20a%20minha%20barbearia." rel="noopener noreferrer" data-reveal>Iniciar um projeto</a>
+      </section>
+      <section class="sp-sec">
+        <h2>Sites para outros segmentos</h2>
+        <ul class="sp-links">
+          <li><a href="/servicos/site-para-construtora"><strong>Site para construtora e arquitetura</strong><span>Portfólio de obras e projetos, com pedido de orçamento.</span></a></li>
+          <li><a href="/servicos/site-para-imobiliaria"><strong>Site para imobiliária</strong><span>Busca de imóveis, página de cada imóvel e contato direto.</span></a></li>
+          <li><a href="/servicos/site-para-restaurante"><strong>Site para restaurante</strong><span>Cardápio no celular, reservas, fotos e endereço.</span></a></li>
+          <li><a href="/servicos/site-para-clinica-de-estetica"><strong>Site para clínica de estética</strong><span>Procedimentos, profissionais e agendamento de avaliação.</span></a></li>
+          <li><a href="/servicos/site-para-academia"><strong>Site para academia</strong><span>Modalidades, horários, planos e aula experimental.</span></a></li>
+          <li><a href="/servicos/site-para-concessionaria"><strong>Site para concessionária e loja de veículos</strong><span>Estoque, ficha de cada veículo e test drive.</span></a></li>
+          <li><a href="/servicos/site-para-loja-de-roupas"><strong>Site para loja de roupas e moda</strong><span>Coleções, lookbook e a mesma identidade das redes.</span></a></li>
+        </ul>
+      </section>
     </main>
 
-    <footer>
+    <div id="foot-root"></div>
+    <footer class="sp-static-foot static-chrome">
       <nav aria-label="Serviços">
         <a href="/servicos">Serviços</a>
         <a href="/servicos/criacao-de-sites">Criação de sites</a>
@@ -183,5 +213,6 @@
       </nav>
       <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
+    <script type="module" src="/src/subpage.tsx"></script>
   </body>
 </html>

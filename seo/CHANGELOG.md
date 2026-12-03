@@ -39,3 +39,7 @@ ajuda a saber o que foi feito antes.
   Rodapé da home cita a cidade e ganhou links para os segmentos e para a página local.
 - Textos de todas as páginas de `servicos/` passam a ser gerados por `seo/gerar-paginas.mjs`
   (`npm run seo:paginas`).
+- Páginas de `servicos/` com o mesmo tema e as mesmas animações da home: universo 3D ao fundo,
+  menu, rodapé com formulário de ideia, cursor, rolagem suave e revelações de texto
+  (`src/subpage.tsx` e `src/styles/subpage.css`). O texto continua no HTML, então o Google lê
+  tudo mesmo sem rodar JavaScript; título, descrição e canonical de cada página não mudam.

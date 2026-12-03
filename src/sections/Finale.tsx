@@ -133,7 +133,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div className="foot-lang">
           <h2 className="foot-h">{t.nav.lang}</h2>
           <LangToggle />
         </div>

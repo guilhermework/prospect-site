@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Criação de landing pages | Prospect</title>
     <meta name="description" content="Criação de landing pages: páginas focadas em uma ação só, como comprar, pedir um orçamento ou deixar um contato. Design e desenvolvimento pela Prospect." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -93,76 +93,106 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/src/styles/service.css" />
+    <link rel="stylesheet" href="/src/styles/subpage.css" />
   </head>
-  <body>
-    <header class="bar">
+  <body data-page="sub">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div id="nav-root"></div>
+    <header class="bar static-chrome">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
-    <main>
-      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li aria-current="page">Landing pages</li>
-        </ol>
-      </nav>
-
-      <h1>Criação de landing pages</h1>
-      <p class="lead">Uma landing page tem um objetivo só. A Prospect cria experiências focadas, desenhadas para conduzir o visitante a uma ação específica.</p>
-      <img class="photo" src="/services/landing.webp" srcset="/services/landing-sm.webp 800w, /services/landing.webp 1600w" sizes="(min-width: 44rem) 41.5rem, 100vw" alt="" width="1600" height="1000" />
-
-      <h2>O que entregamos</h2>
-      <ul class="list">
-        <li><strong>Design da landing page.</strong> A ordem do conteúdo, os textos e os botões organizados para levar o visitante até a ação que importa.</li>
-        <li><strong>Desenvolvimento da landing page.</strong> A página construída, testada e entregue pronta para receber visitas.</li>
-      </ul>
-
-      <h2>Quando usar uma landing page</h2>
-      <ul class="list">
-        <li>Para lançar um produto ou um serviço novo.</li>
-        <li>Para ser o destino de uma campanha de <a href="/servicos/anuncios">anúncios</a>.</li>
-        <li>Para receber contatos ou pedidos de orçamento.</li>
-        <li>Para divulgar um evento ou uma oferta com prazo.</li>
-      </ul>
-
-      <h2>Landing page ou site?</h2>
-      <p>Se a ideia é apresentar a empresa inteira, o caminho é um <a href="/servicos/criacao-de-sites">site</a>. Se a ideia é fazer uma pessoa tomar uma decisão, a landing page funciona melhor, porque não tira a atenção dela com outros assuntos.</p>
-
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li><strong>Descoberta.</strong> Entender o negócio, seus objetivos, público e desafios.</li>
-        <li><strong>Estratégia.</strong> Definir a direção, a estrutura, o design e a experiência.</li>
-        <li><strong>Desenvolvimento.</strong> Construir, testar, refinar e implementar a solução.</li>
-        <li><strong>Lançamento.</strong> Entregar e preparar o projeto para crescer.</li>
-      </ol>
-
-      <h2>Perguntas frequentes</h2>
-      <h3>Qual a diferença entre landing page e site?</h3>
-      <p>O site apresenta a empresa inteira. A landing page tem um objetivo só e leva o visitante direto a uma ação.</p>
-      <h3>Dá para usar a landing page com anúncios?</h3>
-      <p>Sim, esse é um dos usos mais comuns. A Prospect também roda os anúncios, com a mesma identidade visual da página.</p>
-      <h3>Como começo?</h3>
-      <p>Mande uma mensagem pelo WhatsApp contando o que você quer divulgar.</p>
-
-      <section class="cta">
-        <h2>Vamos conversar sobre o seu projeto</h2>
-        <p>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
-        <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20criar%20uma%20landing%20page." rel="noopener noreferrer">Iniciar um projeto</a>
+    <main id="main" class="sp">
+      <section class="sp-hero" id="top">
+        <nav class="crumbs" aria-label="Você está em" data-reveal>
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href="/servicos">Serviços</a></li>
+            <li aria-current="page">Landing pages</li>
+          </ol>
+        </nav>
+        <h1 class="sp-title">Criação de landing pages</h1>
+        <p class="sp-lead" data-reveal>Uma landing page tem um objetivo só. A Prospect cria experiências focadas, desenhadas para conduzir o visitante a uma ação específica.</p>
+        <div class="sp-ctas" data-reveal>
+          <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20criar%20uma%20landing%20page." rel="noopener noreferrer">Iniciar um projeto</a>
+          <a class="btn btn--line" href="#saiba-mais">Saiba mais</a>
+        </div>
       </section>
-
-      <h2>Outros serviços da Prospect</h2>
-      <ul class="cards">
-        <li><a href="/servicos/criacao-de-sites"><strong>Criação de sites</strong><span>Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.</span></a></li>
-        <li><a href="/servicos/sistemas-sob-medida"><strong>Sistemas sob medida</strong><span>Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.</span></a></li>
-        <li><a href="/servicos/identidade-visual"><strong>Identidade visual</strong><span>A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.</span></a></li>
-        <li><a href="/servicos/marketing-digital"><strong>Marketing digital</strong><span>Instagram, TikTok e outros canais, com a mesma identidade em todos.</span></a></li>
-        <li><a href="/servicos/anuncios"><strong>Anúncios</strong><span>Anúncios para promover a sua empresa, com a identidade do site e das redes.</span></a></li>
-      </ul>
+      <figure class="sp-plate" aria-hidden="true">
+        <img src="/services/landing.webp" srcset="/services/landing-sm.webp 800w, /services/landing.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" data-liquid="" />
+        <span class="svc-shutter"></span>
+      </figure>
+      <section class="sp-sec" id="saiba-mais">
+        <h2>O que entregamos</h2>
+        <div class="sp-body" data-reveal>
+          <ul class="sp-list">
+          <li><strong>Design da landing page.</strong> A ordem do conteúdo, os textos e os botões organizados para levar o visitante até a ação que importa.</li>
+          <li><strong>Desenvolvimento da landing page.</strong> A página construída, testada e entregue pronta para receber visitas.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>Quando usar uma landing page</h2>
+        <div class="sp-body" data-reveal>
+          <ul class="sp-list">
+          <li>Para lançar um produto ou um serviço novo.</li>
+          <li>Para ser o destino de uma campanha de <a href="/servicos/anuncios">anúncios</a>.</li>
+          <li>Para receber contatos ou pedidos de orçamento.</li>
+          <li>Para divulgar um evento ou uma oferta com prazo.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>Landing page ou site?</h2>
+        <div class="sp-body" data-reveal>
+          <p>Se a ideia é apresentar a empresa inteira, o caminho é um <a href="/servicos/criacao-de-sites">site</a>. Se a ideia é fazer uma pessoa tomar uma decisão, a landing page funciona melhor, porque não tira a atenção dela com outros assuntos.</p>
+        </div>
+      </section>
+      <section class="sp-sec sp-sec--wide">
+        <h2>Como funciona</h2>
+        <ol class="sp-steps" data-reveal>
+          <li><strong>Descoberta</strong>Entender o negócio, seus objetivos, público e desafios.</li>
+          <li><strong>Estratégia</strong>Definir a direção, a estrutura, o design e a experiência.</li>
+          <li><strong>Desenvolvimento</strong>Construir, testar, refinar e implementar a solução.</li>
+          <li><strong>Lançamento</strong>Entregar e preparar o projeto para crescer.</li>
+        </ol>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div data-reveal>
+          <details>
+            <summary>Qual a diferença entre landing page e site?</summary>
+            <p>O site apresenta a empresa inteira. A landing page tem um objetivo só e leva o visitante direto a uma ação.</p>
+          </details>
+          <details>
+            <summary>Dá para usar a landing page com anúncios?</summary>
+            <p>Sim, esse é um dos usos mais comuns. A Prospect também roda os anúncios, com a mesma identidade visual da página.</p>
+          </details>
+          <details>
+            <summary>Como começo?</summary>
+            <p>Mande uma mensagem pelo WhatsApp contando o que você quer divulgar.</p>
+          </details>
+        </div>
+      </section>
+      <section class="fin sp-cta" aria-labelledby="cta-title">
+        <h2 class="fin-title" id="cta-title">Vamos conversar sobre o seu projeto.</h2>
+        <p class="fin-sub" data-reveal>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
+        <a class="btn btn--solid btn--big" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20criar%20uma%20landing%20page." rel="noopener noreferrer" data-reveal>Iniciar um projeto</a>
+      </section>
+      <section class="sp-sec">
+        <h2>Outros serviços</h2>
+        <ul class="sp-links">
+          <li><a href="/servicos/criacao-de-sites"><strong>Criação de sites</strong><span>Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.</span></a></li>
+          <li><a href="/servicos/sistemas-sob-medida"><strong>Sistemas sob medida</strong><span>Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.</span></a></li>
+          <li><a href="/servicos/identidade-visual"><strong>Identidade visual</strong><span>A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.</span></a></li>
+          <li><a href="/servicos/marketing-digital"><strong>Marketing digital</strong><span>Instagram, TikTok e outros canais, com a mesma identidade em todos.</span></a></li>
+          <li><a href="/servicos/anuncios"><strong>Anúncios</strong><span>Anúncios para promover a sua empresa, com a identidade do site e das redes.</span></a></li>
+        </ul>
+      </section>
     </main>
 
-    <footer>
+    <div id="foot-root"></div>
+    <footer class="sp-static-foot static-chrome">
       <nav aria-label="Serviços">
         <a href="/servicos">Serviços</a>
         <a href="/servicos/criacao-de-sites">Criação de sites</a>
@@ -182,5 +212,6 @@
       </nav>
       <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
+    <script type="module" src="/src/subpage.tsx"></script>
   </body>
 </html>

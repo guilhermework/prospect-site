@@ -82,6 +82,8 @@ perfis são da mesma empresa. Só coloque perfis que existem.
   `npm run seo:paginas`; não edite o HTML na mão, porque ele é sobrescrito. Uma página nova
   entra sozinha no build e no sitemap; o link no rodapé da home fica em `servicePages`
   (`src/i18n.tsx`).
+- O visual das páginas de `servicos/` vem de `src/styles/subpage.css` (mesmo tema da home) e
+  as animações, o 3D, o menu e o rodapé vêm de `src/subpage.tsx`. O texto fica no HTML.
 - Cada página importante tem um endereço próprio, um canonical e uma única manchete (H1).
 - Mudou um endereço? Redirecione (301) em vez de deixar o antigo responder.
 - Nunca preencha dados da empresa com valores inventados (e-mail, endereço, prazos, preço).

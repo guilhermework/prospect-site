@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import site from '../site.config.json'
+import { isSubpage } from './core/page'
 
 export type Lang = 'pt' | 'en'
 
@@ -272,6 +273,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
   )
 
   useEffect(() => {
+    // a service page has its own title, description and canonical in its HTML
+    if (isSubpage) return
     const { meta } = value.t
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
     document.title = meta.title

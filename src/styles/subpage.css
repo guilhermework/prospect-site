@@ -1,0 +1,355 @@
+/* Service pages (servicos/*.html): the home's tokens, type and components, with a reading layout.
+   Linked straight from the HTML, so the page is styled even before (or without) JavaScript. */
+@import './fonts.css';
+@import './base.css';
+@import './sections.css';
+
+/* ---------------- page ---------------- */
+.sp {
+  position: relative;
+  z-index: 1;
+}
+
+/* the first screen: title on the left, the 3D tower on the right (behind it on phones) */
+.sp-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  min-height: 92svh;
+  padding: 7.5rem var(--gutter) 9vh;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: '/';
+  content: '/' / '';
+  margin-right: 0.5rem;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: -0.9rem;
+  color: var(--muted);
+  transition: color var(--t1);
+}
+
+.crumbs a:hover {
+  color: var(--accent);
+}
+
+.sp-title {
+  max-width: 12em;
+  font-size: clamp(2.6rem, min(7.4vw, 13svh), 8.5rem);
+  font-weight: 700;
+  font-stretch: 104%;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.sp-w {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.sp-w-in {
+  display: inline-block;
+}
+
+.sp-lead {
+  max-width: 34rem;
+  font-size: var(--fs-l);
+  line-height: 1.5;
+  color: #c9c9c9;
+}
+
+.sp-lead a,
+.sp-body a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  transition: color var(--t1);
+}
+
+.sp-lead a:hover,
+.sp-body a:hover {
+  color: var(--accent);
+}
+
+.sp-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .sp-hero {
+    max-width: 58vw;
+  }
+}
+
+/* ---------------- photo (same shutter as the home's service rows) ---------------- */
+.sp-plate {
+  position: relative;
+  margin: 0 var(--gutter);
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.sp-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+}
+
+/* ---------------- sections: big title on the left, text on the right ---------------- */
+.sp-sec {
+  display: grid;
+  gap: 1.5rem;
+  padding: 6.5rem var(--gutter) 2rem;
+}
+
+.sp-sec > h2 {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  font-stretch: calc(var(--w, 92) * 1%);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.sp-body {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+
+.sp-body p {
+  font-size: var(--fs-l);
+  line-height: 1.5;
+  color: #c9c9c9;
+}
+
+.sp-body .note {
+  font-size: var(--fs-s);
+  color: var(--muted);
+}
+
+.sp-list li {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-m);
+  line-height: 1.55;
+  color: #c6c6c6;
+}
+
+.sp-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-list strong {
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* process: the same four steps as the home */
+.sp-steps {
+  display: grid;
+  gap: 1px;
+  counter-reset: step;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+
+.sp-steps li {
+  padding: 1.5rem 1.25rem 1.75rem 0;
+  background: var(--bg);
+  counter-increment: step;
+  color: #c6c6c6;
+  line-height: 1.5;
+}
+
+.sp-steps li::before {
+  content: '0' counter(step);
+  content: '0' counter(step) / '';
+  display: block;
+  margin-bottom: 2.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.sp-steps strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* links to other pages: rows like the home's lists */
+.sp-links {
+  display: grid;
+}
+
+.sp-links a {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.4rem 2.5rem 1.4rem 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.sp-links li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-links a::after {
+  content: '→';
+  content: '→' / '';
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: var(--fs-l);
+  color: var(--muted);
+  transition:
+    translate var(--t2) var(--ease-out),
+    color var(--t1);
+}
+
+.sp-links strong {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  font-stretch: 96%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--white);
+  transition: color var(--t1);
+}
+
+.sp-links span {
+  font-size: var(--fs-s);
+  color: var(--muted);
+}
+
+.sp-links a:hover strong,
+.sp-links a:focus-visible strong,
+.sp-links a:hover::after {
+  color: var(--accent);
+}
+
+.sp-links a:hover::after {
+  translate: 0.4rem -50%;
+}
+
+/* the closing call, same as the home's finale but shorter */
+.sp-cta {
+  min-height: 80svh;
+}
+
+.sp-cta .fin-title {
+  max-width: 11em;
+  font-size: clamp(2.4rem, min(7vw, 12svh), 7.5rem);
+}
+
+@media (min-width: 900px) {
+  .sp-sec {
+    grid-template-columns: minmax(10rem, 2fr) 3fr;
+    gap: 2rem;
+  }
+  /* the four steps take the full width, under their title */
+  .sp-sec--wide {
+    grid-template-columns: 1fr;
+  }
+  .sp-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sp-steps li {
+    padding-right: 1.5rem;
+  }
+  .sp-links {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+  .sp-links li:nth-last-child(2):nth-child(odd) a {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* service pages are Portuguese only: no language switch */
+.is-subpage .lang,
+.is-subpage .foot-lang {
+  display: none;
+}
+
+/* ---------------- without JavaScript: a plain header and footer ---------------- */
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--gutter);
+}
+
+.bar + .sp .sp-hero {
+  padding-top: 3rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.sp-static-foot {
+  position: relative;
+  z-index: 1;
+  padding: 3rem var(--gutter);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-s);
+  color: var(--muted);
+}
+
+.sp-static-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.sp-static-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--white);
+}
