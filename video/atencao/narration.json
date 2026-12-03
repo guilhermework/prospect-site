@@ -1,0 +1,55 @@
+{
+ "rate": "1.42",
+ "pitch": "-4%",
+ "lines": [
+  {
+   "id": "s2",
+   "scene": 2,
+   "start": 5.85,
+   "max": 3.9,
+   "ssml": "Por que você ficou tanto tempo<break time='100ms'/> olhando pra isso?"
+  },
+  {
+   "id": "s3",
+   "scene": 3,
+   "start": 10.5,
+   "max": 7.2,
+   "ssml": "Sabe por quê?<break time='350ms'/> Porque despertou a sua atenção.<break time='250ms'/> Faltava um pedaço,<break time='150ms'/> e o seu cérebro precisava completar."
+  },
+  {
+   "id": "s4",
+   "scene": 4,
+   "start": 19.35,
+   "max": 6.6,
+   "ssml": "E é isso que a sua marca precisa fazer:<break time='120ms'/> parar quem está rolando a tela,<break time='150ms'/> enquanto milhares de outras passam despercebidas."
+  },
+  {
+   "id": "s5",
+   "scene": 5,
+   "start": 27.7,
+   "max": 2.4,
+   "ssml": "Aparecer, qualquer marca aparece."
+  },
+  {
+   "id": "s7",
+   "scene": 7,
+   "start": 30.45,
+   "max": 2.3,
+   "ssml": "Percebeu?<break time='200ms'/> Você está olhando de novo."
+  },
+  {
+   "id": "s8",
+   "scene": 8,
+   "start": 33.0,
+   "max": 2.6,
+   "ssml": "Visibilidade chama.<break time='120ms'/> Experiência conquista."
+  },
+  {
+   "id": "s6",
+   "scene": 6,
+   "start": 37.1,
+   "max": 5.2,
+   "ssml": "Na Prospect,<break time='120ms'/> transformamos presença digital em experiências que fazem sua marca ser lembrada."
+  }
+ ]
+}
