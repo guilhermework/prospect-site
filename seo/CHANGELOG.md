@@ -43,3 +43,7 @@ ajuda a saber o que foi feito antes.
   menu, rodapé com formulário de ideia, cursor, rolagem suave e revelações de texto
   (`src/subpage.tsx` e `src/styles/subpage.css`). O texto continua no HTML, então o Google lê
   tudo mesmo sem rodar JavaScript; título, descrição e canonical de cada página não mudam.
+- Publicadas as páginas de segmento, a de Valparaíso de Goiás e o novo visual das páginas de
+  serviço. Auditoria no ar: 0 erros, 19 páginas. Sitemap reenviado: processado com 19 páginas.
+- Indexação pedida para a página de Valparaíso de Goiás. As 8 páginas de segmento ficaram para
+  outro dia: o Search Console avisou que a cota diária de pedidos acabou. O sitemap já as inclui.
