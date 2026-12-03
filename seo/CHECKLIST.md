@@ -23,7 +23,8 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 - [x] Home no Google (confirmado na Inspeção de URL)
 - [ ] Conferir `/en` e as 6 páginas de serviço na Inspeção de URL em 3 a 7 dias
 - [ ] Criar ou revisar o perfil da empresa no Google (Google Business Profile)
-- [ ] Preencher `social` em `site.config.json` com os perfis que existem (Instagram, LinkedIn, Behance, TikTok, Facebook)
+- [x] Instagram @prospect.work ligado ao site (`social` em `site.config.json`)
+- [ ] Ligar os outros perfis quando existirem (LinkedIn, Behance, TikTok, Facebook)
 - [ ] Usar o mesmo nome “Prospect” e o link do site em todos os perfis
 - [ ] Decidir se há um nome completo da marca para `alternateName` (ex.: “Prospect Work”)
 - [ ] Escolher a ferramenta de medição (ex.: GA4) e atualizar a política de privacidade e a CSP

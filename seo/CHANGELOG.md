@@ -29,3 +29,5 @@ ajuda a saber o que foi feito antes.
 - Sitemap reenviado no Search Console: processado com 10 páginas.
 - Inspeção no Search Console: a home (`/`) e `/servicos` já estão no Google. Indexação pedida
   para as 6 páginas de serviço, que ainda não estavam.
+- Instagram `@prospect.work` ligado ao site: `sameAs` nos dados estruturados da home e de `/en`,
+  link nos contatos da home e no rodapé das páginas de serviço.
