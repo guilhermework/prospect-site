@@ -5,7 +5,7 @@ export type Lang = 'pt' | 'en'
 
 const pt = {
   meta: {
-    title: 'Prospect — Estúdio digital independente | Sites, marketing e identidade visual',
+    title: 'Prospect — Estúdio digital de sites e identidade visual',
     description: 'Não sabe por onde começar? A Prospect ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios.',
     skip: 'Pular para o conteúdo',
   },
@@ -112,7 +112,7 @@ type Dict = typeof pt
 
 const en: Dict = {
   meta: {
-    title: 'Prospect — Independent digital studio | Websites, marketing and visual identity',
+    title: 'Prospect — Digital studio for websites and visual identity',
     description: "Don't know where to start? Prospect helps get your business off the ground: visual identity, website, marketing and ads.",
     skip: 'Skip to content',
   },
