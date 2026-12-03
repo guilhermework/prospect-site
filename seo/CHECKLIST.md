@@ -1,0 +1,42 @@
+# Checklist de SEO
+
+Marque com `x` quando estiver feito. Cada item diz quem faz.
+
+## Feito no código (publicar para valer)
+
+- [x] Redirecionamento de `www` para o domínio principal (`vercel.json`)
+- [x] Títulos curtos, com a marca na frente (home e `/en`)
+- [x] Dados estruturados `Organization` e `WebSite` com `@graph` (`index.html`)
+- [x] Sitemap com `hreflang` entre português e inglês (`vite.config.ts`)
+- [x] Canonical, título, descrição e Open Graph na página de privacidade
+- [x] Campos prontos para verificação do Search Console e do Bing (`site.config.json` → `verification`)
+- [x] Auditoria automatizada (`npm run seo:audit`)
+- [ ] Publicar as mudanças (o site no ar só muda quando entram na `main`)
+- [ ] Rodar `npm run seo:audit` depois da publicação e conferir: nenhum erro
+
+## Com você (precisa de conta ou decisão)
+
+- [ ] Criar propriedade no Google Search Console (domínio, verificação por DNS)
+- [ ] Enviar `https://prospectwork.com.br/sitemap.xml` no Search Console
+- [ ] Pedir indexação de `/` e `/en` no Search Console
+- [ ] Colar o código de verificação do Google em `site.config.json` → `verification.google`
+- [ ] Criar ou revisar o perfil da empresa no Google (Google Business Profile)
+- [ ] Preencher `social` em `site.config.json` com os perfis que existem (Instagram, LinkedIn, Behance, TikTok, Facebook)
+- [ ] Usar o mesmo nome “Prospect” e o link do site em todos os perfis
+- [ ] Decidir se há um nome completo da marca para `alternateName` (ex.: “Prospect Work”)
+- [ ] Escolher a ferramenta de medição (ex.: GA4) e atualizar a política de privacidade e a CSP
+- [ ] Decidir sobre a manchete da home (ver ANALISE-INICIAL.md, seção 6)
+
+## Conteúdo (depende de aprovação dos textos)
+
+- [ ] Página própria para cada serviço (`/sites`, `/identidade-visual`, `/landing-pages`, `/sistemas`, `/anuncios`)
+- [ ] Um trabalho real, com nome do cliente e resultado
+- [ ] Desempenho no celular: Lighthouse em 60, com a cena 3D pesada; medir de novo depois
+
+## Mensal
+
+- [ ] Rodar `npm run seo:audit` e revisar o relatório novo em `seo/reports/`
+- [ ] Exportar do Search Console (Desempenho, últimos 28 dias, por consulta e por página) e colar em `keywords.csv`
+- [ ] Olhar páginas com muitas impressões e poucos cliques: revisar título e descrição
+- [ ] Anotar no `CHANGELOG.md` cada mudança de SEO feita no mês
+- [ ] Conferir se algum perfil ou link saiu do ar

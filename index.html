@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Prospect — Estúdio digital independente | Sites, marketing e identidade visual</title>
+    <title>Prospect — Estúdio digital de sites e identidade visual</title>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="description" content="Não sabe por onde começar? A Prospect ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios." />
     <meta name="theme-color" content="#050505" />
     <meta name="color-scheme" content="dark" />
@@ -28,12 +29,25 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Prospect",
-        "url": "%SITE_URL%/",
-        "description": "Estúdio digital independente: sites, sistemas, identidade visual, marketing e anúncios.",
-        "logo": "%SITE_URL%/apple-touch-icon.png",
-        "contactPoint": { "@type": "ContactPoint", "telephone": "+55-61-99566-2684", "contactType": "sales", "availableLanguage": ["Portuguese", "English"] }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "%SITE_URL%/#organization",
+            "name": "Prospect",
+            "url": "%SITE_URL%/",
+            "description": "Estúdio digital independente: sites, sistemas, identidade visual, marketing e anúncios.",
+            "logo": "%SITE_URL%/apple-touch-icon.png",
+            "contactPoint": { "@type": "ContactPoint", "telephone": "+55-61-99566-2684", "contactType": "sales", "availableLanguage": ["Portuguese", "English"] }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%/#website",
+            "name": "Prospect",
+            "url": "%SITE_URL%/",
+            "inLanguage": ["pt-BR", "en"],
+            "publisher": { "@id": "%SITE_URL%/#organization" }
+          }
+        ]
       }
     </script>
     <style>

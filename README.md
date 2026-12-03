@@ -8,7 +8,10 @@ npm run dev       # local development
 npm run build     # type-check + production build into dist/
 npm run lint      # oxlint
 npm run preview   # serve dist/ locally
+npm run seo:audit # SEO check of the published site (see seo/README.md)
 ```
+
+SEO management (audit reports, keywords, checklist, history) lives in [`seo/`](seo/README.md).
 
 ## Before deploying
 

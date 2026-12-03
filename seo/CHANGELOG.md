@@ -1,0 +1,17 @@
+# Histórico de SEO
+
+Cada mudança com data. Quando uma posição ou um clique mudar no Search Console, o registro
+ajuda a saber o que foi feito antes.
+
+## 03/12/2026
+
+- Título da home reduzido de 78 para 55 caracteres, com a marca na frente. `/en` de 79 para 58.
+- Redirecionamento permanente de `www.prospectwork.com.br` para `prospectwork.com.br`.
+- Dados estruturados: `Organization` e `WebSite` em `@graph`, ligados pelo mesmo `@id`.
+- Sitemap com `hreflang` entre `/` e `/en`.
+- Página de privacidade: canonical, título “Política de privacidade — Prospect”, descrição e Open Graph.
+- `robots` explícito na home (`index, follow`).
+- Campo `verification` em `site.config.json` (Google e Bing), gerando as meta tags quando preenchido.
+- Adicionados `seo/` (auditoria, palavras-chave, checklist, análise) e o script `npm run seo:audit`.
+- Linha de base medida no site publicado antes destas mudanças: [ver relatório](reports/2026-12-03-linha-de-base.md).
+  Erros: 2 (www duplicado, privacidade sem canonical). Avisos: 9.

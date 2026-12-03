@@ -10,7 +10,7 @@ const base = (process.env.SITE_URL || site.siteUrl || '').replace(/\/$/, '')
 /** Head and no-script text of the English page, as [Portuguese in index.html, English]. */
 const ENGLISH: [string, string][] = [
   ['<html lang="pt-BR">', '<html lang="en">'],
-  ['Prospect — Estúdio digital independente | Sites, marketing e identidade visual', 'Prospect — Independent digital studio | Websites, marketing and visual identity'],
+  ['Prospect — Estúdio digital de sites e identidade visual', 'Prospect — Digital studio for websites and visual identity'],
   [
     'Não sabe por onde começar? A Prospect ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios.',
     "Don't know where to start? Prospect helps get your business off the ground: visual identity, website, marketing and ads.",
@@ -48,14 +48,21 @@ function seo(): Plugin {
       handler(html, ctx) {
         let out = base ? html.replace(/<!--\/?abs-->/g, '') : html.replace(/<!--abs-->[\s\S]*?<!--\/abs-->/g, '')
         out = out.replaceAll('%SITE_URL%', base)
-        // business e-mail and social profiles join the structured data once they exist
+        // business e-mail and social profiles join the organization in the structured data once they exist
         out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open: string, json: string, close: string) => {
           const data = JSON.parse(json)
+          const org = (data['@graph'] as Record<string, unknown>[]).find((node) => node['@type'] === 'Organization')!
           const social = (site.social as { url: string }[]).map((s) => s.url)
-          if (social.length) data.sameAs = social
-          if (site.email) data.email = site.email
+          if (social.length) org.sameAs = social
+          if (site.email) org.email = site.email
           return open + JSON.stringify(data) + close
         })
+        // Search Console and Bing Webmaster verification codes, filled in site.config.json
+        const verify = [
+          site.verification.google && `<meta name="google-site-verification" content="${site.verification.google}" />`,
+          site.verification.bing && `<meta name="msvalidate.01" content="${site.verification.bing}" />`,
+        ].filter(Boolean)
+        if (verify.length) out = out.replace('</head>', `    ${verify.join('\n    ')}\n  </head>`)
         const font = Object.keys(ctx.bundle ?? {}).find((f) => /archivo-latin-standard-normal.*\.woff2$/.test(f))
         if (!font || !out.includes('id="root"')) return out
         return { html: out, tags: [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${font}`, crossorigin: '' }, injectTo: 'head' }] }
@@ -69,11 +76,18 @@ function seo(): Plugin {
         return
       }
       const today = new Date().toISOString().slice(0, 10)
-      const url = (path: string, priority: string) => `  <url><loc>${base}${path}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`
+      // the two language versions point at each other (same as the hreflang links in the HTML)
+      const alternates = `\n    <xhtml:link rel="alternate" hreflang="pt-BR" href="${base}/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${base}/en"/>`
+      const url = (path: string, priority: string, alt = '') =>
+        `  <url>\n    <loc>${base}${path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>${alt}\n  </url>`
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url('/', '1.0'), url('/en', '0.9'), url('/privacidade', '0.2')].join('\n')}\n</urlset>\n`,
+        source:
+          `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+          [url('/', '1.0', alternates), url('/en', '0.9', alternates), url('/privacidade', '0.2')].join('\n') +
+          `\n</urlset>\n`,
       })
     },
     closeBundle() {
