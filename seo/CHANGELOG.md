@@ -27,3 +27,5 @@ ajuda a saber o que foi feito antes.
   Entraram no sitemap e numa coluna “Serviços” no rodapé da home.
 - Páginas de serviço publicadas. Auditoria do site no ar: 0 erros, 1 aviso (privacidade sem JSON-LD), 10 páginas.
 - Sitemap reenviado no Search Console: processado com 10 páginas.
+- Inspeção no Search Console: a home (`/`) e `/servicos` já estão no Google. Indexação pedida
+  para as 6 páginas de serviço, que ainda não estavam.
