@@ -11,15 +11,16 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 - [x] Canonical, título, descrição e Open Graph na página de privacidade
 - [x] Campos prontos para verificação do Search Console e do Bing (`site.config.json` → `verification`)
 - [x] Auditoria automatizada (`npm run seo:audit`)
-- [ ] Publicar as mudanças (o site no ar só muda quando entram na `main`)
-- [ ] Rodar `npm run seo:audit` depois da publicação e conferir: nenhum erro
+- [x] Publicar as mudanças (03/12/2026)
+- [x] Rodar `npm run seo:audit` depois da publicação: 0 erros
 
 ## Com você (precisa de conta ou decisão)
 
-- [ ] Criar propriedade no Google Search Console (domínio, verificação por DNS)
-- [ ] Enviar `https://prospectwork.com.br/sitemap.xml` no Search Console
-- [ ] Pedir indexação de `/` e `/en` no Search Console
-- [ ] Colar o código de verificação do Google em `site.config.json` → `verification.google`
+- [x] Criar propriedade no Google Search Console (prefixo do URL, verificada por tag HTML em 03/12/2026)
+- [x] Enviar `https://prospectwork.com.br/sitemap.xml` no Search Console (processado, 3 páginas)
+- [x] Pedir indexação de `/` e `/en` no Search Console (03/12/2026)
+- [x] Colar o código de verificação do Google em `site.config.json` → `verification.google`
+- [ ] Conferir em 3 a 7 dias, na Inspeção de URL, se `/` e `/en` já estão “no Google”
 - [ ] Criar ou revisar o perfil da empresa no Google (Google Business Profile)
 - [ ] Preencher `social` em `site.config.json` com os perfis que existem (Instagram, LinkedIn, Behance, TikTok, Facebook)
 - [ ] Usar o mesmo nome “Prospect” e o link do site em todos os perfis

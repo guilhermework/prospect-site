@@ -15,3 +15,8 @@ ajuda a saber o que foi feito antes.
 - Adicionados `seo/` (auditoria, palavras-chave, checklist, análise) e o script `npm run seo:audit`.
 - Linha de base medida no site publicado antes destas mudanças: [ver relatório](reports/2026-12-03-linha-de-base.md).
   Erros: 2 (www duplicado, privacidade sem canonical). Avisos: 9.
+- Publicado. Auditoria depois da publicação: 0 erros ([relatório](reports/2026-12-03.md)).
+- Google Search Console: propriedade `https://prospectwork.com.br/` verificada por tag HTML,
+  `sitemap.xml` enviado e processado (3 páginas), indexação pedida para `/` e `/en`.
+  Na inspeção, as duas páginas ainda estavam fora do Google (“O URL não está no Google”).
+- Descrição da página de privacidade reduzida para menos de 160 caracteres.
