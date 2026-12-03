@@ -33,7 +33,8 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 ## Conteúdo (depende de aprovação dos textos)
 
 - [x] Página própria para cada serviço, em `/servicos/...`, e a página `/servicos` (03/12/2026)
-- [ ] Revisar os textos das páginas de serviço (arquivos em `servicos/`)
+- [ ] Revisar os textos das páginas de serviço (em `seo/gerar-paginas.mjs`)
+- [x] Página local de Valparaíso de Goiás e 8 páginas de site por segmento
 - [ ] Dizer com quais plataformas de anúncio a Prospect trabalha, para citar na página de anúncios
 - [ ] Página de “Soluções digitais” quando houver entregáveis definidos
 - [ ] Um trabalho real, com nome do cliente e resultado

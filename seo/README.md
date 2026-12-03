@@ -77,9 +77,11 @@ perfis são da mesma empresa. Só coloque perfis que existem.
 
 - Títulos até 60 caracteres. Na home, “Prospect” na frente; nas páginas de serviço, a
   palavra-chave na frente e “| Prospect” no fim. Descrições de 70 a 160.
-- Páginas de serviço ficam em `servicos/` como HTML puro. Para mudar um texto, edite o
-  arquivo da página. Uma página nova em `servicos/` entra sozinha no build e no sitemap;
-  acrescente o link dela no rodapé (`servicePages` em `src/i18n.tsx`) e nas outras páginas.
+- As páginas de `servicos/` (serviços, segmentos e a página de Valparaíso de Goiás) são
+  geradas por `seo/gerar-paginas.mjs`. Para mudar um texto, edite esse arquivo e rode
+  `npm run seo:paginas`; não edite o HTML na mão, porque ele é sobrescrito. Uma página nova
+  entra sozinha no build e no sitemap; o link no rodapé da home fica em `servicePages`
+  (`src/i18n.tsx`).
 - Cada página importante tem um endereço próprio, um canonical e uma única manchete (H1).
 - Mudou um endereço? Redirecione (301) em vez de deixar o antigo responder.
 - Nunca preencha dados da empresa com valores inventados (e-mail, endereço, prazos, preço).
