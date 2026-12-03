@@ -369,11 +369,13 @@ function niches() {
 const NICHES = niches()
 
 // ---------------------------------------------------------------- templates
+// The text lives in the HTML (for search engines). /src/subpage.tsx then adds the home's 3D,
+// menu, footer, cursor and motion; the plain header and footer stay for visitors without JS.
 const head = ({ title, description, path, ld }) => `<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -393,17 +395,20 @@ const head = ({ title, description, path, ld }) => `<!doctype html>
     <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2).replace(/^/gm, '      ')}
     </script>
-    <link rel="stylesheet" href="/src/styles/service.css" />
+    <link rel="stylesheet" href="/src/styles/subpage.css" />
   </head>
-  <body>
-    <header class="bar">
+  <body data-page="sub">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div id="nav-root"></div>
+    <header class="bar static-chrome">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn" href="${wa('Olá, Prospect! Quero iniciar um projeto.')}" rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="btn btn--solid" href="${wa('Olá, Prospect! Quero iniciar um projeto.')}" rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
 `
 
 const foot = `
-    <footer>
+    <div id="foot-root"></div>
+    <footer class="sp-static-foot static-chrome">
       <nav aria-label="Serviços">
         <a href="/servicos">Serviços</a>
 ${services.map((s) => `        <a href="/servicos/${s.slug}">${s.name}</a>`).join('\n')}
@@ -418,6 +423,7 @@ ${services.map((s) => `        <a href="/servicos/${s.slug}">${s.name}</a>`).joi
       </nav>
       <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
+    <script type="module" src="/src/subpage.tsx"></script>
   </body>
 </html>
 `
@@ -430,33 +436,70 @@ const crumbs = (items) => ({
 })
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
 
-const crumbNav = (name) => `      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li aria-current="page">${name}</li>
-        </ol>
-      </nav>
-`
-const photo = ([src, w, h]) =>
-  `      <img class="photo" src="/${src}.webp" srcset="/${src}-sm.webp 800w, /${src}.webp 1600w" sizes="(min-width: 44rem) 41.5rem, 100vw" alt="" width="${w}" height="${h}" />`
-const steps = () => `      <h2>Como funciona</h2>
-      <ol class="steps">
-${STEPS.map(([n, d]) => `        <li><strong>${n}.</strong> ${d}</li>`).join('\n')}
-      </ol>
-`
-const faqHtml = (faq) => `      <h2>Perguntas frequentes</h2>
-${faq.map(([q, a]) => `      <h3>${q}</h3>\n      <p>${a}</p>`).join('\n')}
-`
-const cta = (message, title = 'Vamos conversar sobre o seu projeto') => `      <section class="cta">
-        <h2>${title}</h2>
-        <p>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
-        <a class="btn" href="${wa(message)}" rel="noopener noreferrer">Iniciar um projeto</a>
+/** First screen: breadcrumb, title, lead and the two calls. */
+const hero = ({ crumbsList, h1, lead, message }) => `    <main id="main" class="sp">
+      <section class="sp-hero" id="top">
+        <nav class="crumbs" aria-label="Você está em" data-reveal>
+          <ol>
+${crumbsList.map(([name, href]) => (href ? `            <li><a href="${href}">${name}</a></li>` : `            <li aria-current="page">${name}</li>`)).join('\n')}
+          </ol>
+        </nav>
+        <h1 class="sp-title">${h1}</h1>
+        <p class="sp-lead" data-reveal>${lead}</p>
+        <div class="sp-ctas" data-reveal>
+          <a class="btn btn--solid" href="${wa(message)}" rel="noopener noreferrer">Iniciar um projeto</a>
+          <a class="btn btn--line" href="#saiba-mais">Saiba mais</a>
+        </div>
       </section>
 `
-const cards = (list) => `      <ul class="cards">
-${list.map((o) => `        <li><a href="/servicos/${o.slug}"><strong>${o.name}</strong><span>${o.card}</span></a></li>`).join('\n')}
-      </ul>
+const photo = ([src, w, h]) => `      <figure class="sp-plate" aria-hidden="true">
+        <img src="/${src}.webp" srcset="/${src}-sm.webp 800w, /${src}.webp 1600w" sizes="100vw" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" data-liquid="" />
+        <span class="svc-shutter"></span>
+      </figure>
+`
+/** Turns "<h2>Title</h2> text…" blocks into the home's two-column sections. */
+const sections = (html, firstId) =>
+  html
+    .split(/\s*<h2>/)
+    .filter((b) => b.trim())
+    .map((b, i) => {
+      const [title, rest] = b.split('</h2>')
+      const body = rest.trim().replace(/class="list"/g, 'class="sp-list"')
+      return `      <section class="sp-sec"${i === 0 && firstId ? ` id="${firstId}"` : ''}>
+        <h2>${title}</h2>
+        <div class="sp-body" data-reveal>
+          ${body.replace(/\n\s*/g, '\n          ')}
+        </div>
+      </section>
+`
+    })
+    .join('')
+const steps = () => `      <section class="sp-sec sp-sec--wide">
+        <h2>Como funciona</h2>
+        <ol class="sp-steps" data-reveal>
+${STEPS.map(([n, d]) => `          <li><strong>${n}</strong>${d}</li>`).join('\n')}
+        </ol>
+      </section>
+`
+const faqHtml = (faq) => `      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div data-reveal>
+${faq.map(([q, a]) => `          <details>\n            <summary>${q}</summary>\n            <p>${a}</p>\n          </details>`).join('\n')}
+        </div>
+      </section>
+`
+const cta = (message, title = 'Vamos conversar sobre o seu projeto.') => `      <section class="fin sp-cta" aria-labelledby="cta-title">
+        <h2 class="fin-title" id="cta-title">${title}</h2>
+        <p class="fin-sub" data-reveal>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
+        <a class="btn btn--solid btn--big" href="${wa(message)}" rel="noopener noreferrer" data-reveal>Iniciar um projeto</a>
+      </section>
+`
+const links = (title, list, id) => `      <section class="sp-sec"${id ? ` id="${id}"` : ''}>
+        <h2>${title}</h2>
+        <ul class="sp-links">
+${list.map((o) => `          <li><a href="/servicos/${o.slug}"><strong>${o.name}</strong><span>${o.card}</span></a></li>`).join('\n')}
+        </ul>
+      </section>
 `
 const write = (slug, html) => writeFileSync(join(out, `${slug}.html`), html)
 const report = []
@@ -475,19 +518,14 @@ for (const s of services) {
   write(
     s.slug,
     head({ title: s.title, description: s.description, path, ld }) +
-      `    <main>
-${crumbNav(s.name)}
-      <h1>${s.h1}</h1>
-      <p class="lead">${s.lead}</p>
-${photo(s.image)}
-${s.body()}
-
-${steps()}
-${faqHtml(s.faq)}
-${cta(s.message)}
-      <h2>Outros serviços da Prospect</h2>
-${cards(services.filter((o) => o !== s))}    </main>
-` +
+      hero({ crumbsList: [['Início', '/'], ['Serviços', '/servicos'], [s.name]], h1: s.h1, lead: s.lead, message: s.message }) +
+      photo(s.image) +
+      sections(s.body(), 'saiba-mais') +
+      steps() +
+      faqHtml(s.faq) +
+      cta(s.message) +
+      links('Outros serviços', services.filter((o) => o !== s)) +
+      '    </main>\n' +
       foot,
   )
   report.push([s.slug, s.title.length, s.description.length])
@@ -505,14 +543,7 @@ for (const n of NICHES) {
       faqLd(n.faq),
     ],
   }
-  write(
-    n.slug,
-    head({ title: n.title, description: n.description, path, ld }) +
-      `    <main>
-${crumbNav(n.name)}
-      <h1>${n.h1}</h1>
-      <p class="lead">${n.lead}</p>
-
+  const body = `
       <h2>O que o site precisa ter</h2>
       <ul class="list">
 ${n.needs.map(([b, rest]) => `        <li><strong>${b}</strong>${/^[,:]/.test(rest) ? '' : ' '}${rest}</li>`).join('\n')}
@@ -521,17 +552,20 @@ ${n.extra ? `      ${n.extra}\n` : ''}
       <h2>O conceito ${logo}</h2>
       <p>Para mostrar como seria o site de ${kind}, a Prospect criou o conceito <strong>${logo}</strong>. A página abre com a frase “${headline}” e o botão principal é “${button}”. ${why}</p>
       <p class="note">${logo} é uma marca fictícia. É um conceito demonstrativo, não um cliente.</p>
-${photo(n.image)}
 
       <h2>Feito com a sua identidade</h2>
-      <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>
-
-${steps()}
-${faqHtml(n.faq)}
-${cta(n.message)}
-      <h2>Sites para outros segmentos</h2>
-${cards(NICHES.filter((o) => o !== n))}    </main>
-` +
+      <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>`
+  write(
+    n.slug,
+    head({ title: n.title, description: n.description, path, ld }) +
+      hero({ crumbsList: [['Início', '/'], ['Serviços', '/servicos'], [n.name]], h1: n.h1, lead: n.lead, message: n.message }) +
+      photo(n.image) +
+      sections(body, 'saiba-mais') +
+      steps() +
+      faqHtml(n.faq) +
+      cta(n.message) +
+      links('Sites para outros segmentos', NICHES.filter((o) => o !== n)) +
+      '    </main>\n' +
       foot,
   )
   report.push([n.slug, n.title.length, n.description.length])
@@ -564,28 +598,29 @@ ${cards(NICHES.filter((o) => o !== n))}    </main>
       faqLd(faq),
     ],
   }
-  write(
-    LOCAL.slug,
-    head({ title, description, path, ld }) +
-      `    <main>
-${crumbNav('Valparaíso de Goiás')}
-      <h1>Agência de marketing e sites em Valparaíso de Goiás</h1>
-      <p class="lead">A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal. Criamos sites, identidade visual, marketing e anúncios para empresas da cidade e de todo o Brasil.</p>
-
-      <h2>O que fazemos</h2>
-${cards(services)}
+  const message = 'Olá, Prospect! Sou de Valparaíso de Goiás e quero iniciar um projeto.'
+  const body = `
       <h2>Da cidade para o Brasil todo</h2>
       <p>Estar em Valparaíso de Goiás coloca a Prospect perto de quem empreende no Entorno e em Brasília. Mas o trabalho não depende de distância: a conversa começa pelo WhatsApp, e atendemos empresas de qualquer cidade do país.</p>
 
       <h2>Para quem está começando</h2>
-      <p>Muita gente chega sem saber por onde começar. Tudo bem: a primeira etapa do trabalho é justamente entender o seu negócio. Depois a Prospect indica o primeiro passo, que pode ser a <a href="/servicos/identidade-visual">identidade visual</a>, um <a href="/servicos/criacao-de-sites">site</a> ou o <a href="/servicos/marketing-digital">marketing nas redes</a>.</p>
-
-${steps()}
-${faqHtml(faq)}
-${cta('Olá, Prospect! Sou de Valparaíso de Goiás e quero iniciar um projeto.')}
-      <h2>Sites por segmento</h2>
-${cards(NICHES)}    </main>
-` +
+      <p>Muita gente chega sem saber por onde começar. Tudo bem: a primeira etapa do trabalho é justamente entender o seu negócio. Depois a Prospect indica o primeiro passo, que pode ser a <a href="/servicos/identidade-visual">identidade visual</a>, um <a href="/servicos/criacao-de-sites">site</a> ou o <a href="/servicos/marketing-digital">marketing nas redes</a>.</p>`
+  write(
+    LOCAL.slug,
+    head({ title, description, path, ld }) +
+      hero({
+        crumbsList: [['Início', '/'], ['Serviços', '/servicos'], ['Valparaíso de Goiás']],
+        h1: 'Agência de marketing e sites em Valparaíso de Goiás',
+        lead: 'A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal. Criamos sites, identidade visual, marketing e anúncios para empresas da cidade e de todo o Brasil.',
+        message,
+      }) +
+      links('O que fazemos', services, 'saiba-mais') +
+      sections(body) +
+      steps() +
+      faqHtml(faq) +
+      cta(message) +
+      links('Sites por segmento', NICHES) +
+      '    </main>\n' +
       foot,
   )
   report.push([LOCAL.slug, title.length, description.length])
@@ -613,29 +648,17 @@ ${cards(NICHES)}    </main>
   write(
     'index',
     head({ title, description, path, ld }) +
-      `    <main>
-      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li aria-current="page">Serviços</li>
-        </ol>
-      </nav>
-
-      <h1>Serviços da Prospect</h1>
-      <p class="lead">Do site aos anúncios, um mesmo método: entender o negócio antes de desenhar a primeira tela. A Prospect é um estúdio digital independente de <a href="/servicos/${LOCAL.slug}">Valparaíso de Goiás</a> e atende todo o Brasil.</p>
-
-${cards(services)}
-      <h2 id="segmentos">Sites por segmento</h2>
-      <p>O que um site precisa ter em cada tipo de negócio, com os conceitos que a Prospect criou para mostrar.</p>
-${cards(NICHES)}
-${steps()}
-      <section class="cta">
-        <h2>Não sabe por onde começar?</h2>
-        <p>A gente ajuda. Conte a sua ideia pelo WhatsApp e a Prospect indica o primeiro passo.</p>
-        <a class="btn" href="${wa('Olá, Prospect! Quero iniciar um projeto.')}" rel="noopener noreferrer">Iniciar um projeto</a>
-      </section>
-    </main>
-` +
+      hero({
+        crumbsList: [['Início', '/'], ['Serviços']],
+        h1: 'Serviços da Prospect',
+        lead: `Do site aos anúncios, um mesmo método: entender o negócio antes de desenhar a primeira tela. A Prospect é um estúdio digital independente de <a href="/servicos/${LOCAL.slug}">Valparaíso de Goiás</a> e atende todo o Brasil.`,
+        message: 'Olá, Prospect! Quero iniciar um projeto.',
+      }) +
+      links('O que fazemos', services, 'saiba-mais') +
+      links('Sites por segmento', NICHES, 'segmentos') +
+      steps() +
+      cta('Olá, Prospect! Quero iniciar um projeto.', 'Não sabe por onde começar? A gente ajuda.') +
+      '    </main>\n' +
       foot,
   )
   report.push(['index', title.length, description.length])

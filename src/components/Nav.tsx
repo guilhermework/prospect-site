@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Mark, Wordmark } from '../brand/Logo'
 import { CONTENT, SHOW_PENDING } from '../content'
 import { reducedMotion } from '../core/env'
+import { isSubpage } from '../core/page'
 import { anchor, lockScroll, scrollToSection } from '../core/scroll'
 import { site, useI18n, type Lang } from '../i18n'
 import { Roll } from './Roll'
@@ -120,20 +121,23 @@ export function Nav() {
     }
   }, [open])
 
-  const fromMenu = (id: string) => ({
-    href: `#${id}`,
-    onClick: (e: React.MouseEvent) => {
-      e.preventDefault()
-      navigating.current = true
-      setOpen(false)
-      setTimeout(() => scrollToSection(id), reducedMotion ? 0 : 450)
-    },
-  })
+  const fromMenu = (id: string) =>
+    isSubpage
+      ? { href: `/#${id}` }
+      : {
+          href: `#${id}`,
+          onClick: (e: React.MouseEvent) => {
+            e.preventDefault()
+            navigating.current = true
+            setOpen(false)
+            setTimeout(() => scrollToSection(id), reducedMotion ? 0 : 450)
+          },
+        }
 
   return (
     <>
       <header className="nav" ref={header}>
-        <a className="nav-logo" {...anchor('top')} aria-label={t.nav.home} data-cursor="link">
+        <a className="nav-logo" {...(isSubpage ? { href: '/' } : anchor('top'))} aria-label={t.nav.home} data-cursor="link">
           <Mark className="nav-mark" />
           <span className="nav-word-wrap">
             <Wordmark className="nav-word" />

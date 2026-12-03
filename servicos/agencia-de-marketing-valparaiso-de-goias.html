@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Agência de marketing em Valparaíso de Goiás | Prospect</title>
     <meta name="description" content="Agência de marketing e sites em Valparaíso de Goiás: sites, identidade visual, marketing digital e anúncios. Atendemos o Entorno do DF e todo o Brasil." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -103,77 +103,102 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/src/styles/service.css" />
+    <link rel="stylesheet" href="/src/styles/subpage.css" />
   </head>
-  <body>
-    <header class="bar">
+  <body data-page="sub">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div id="nav-root"></div>
+    <header class="bar static-chrome">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
-    <main>
-      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li aria-current="page">Valparaíso de Goiás</li>
-        </ol>
-      </nav>
-
-      <h1>Agência de marketing e sites em Valparaíso de Goiás</h1>
-      <p class="lead">A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal. Criamos sites, identidade visual, marketing e anúncios para empresas da cidade e de todo o Brasil.</p>
-
-      <h2>O que fazemos</h2>
-      <ul class="cards">
-        <li><a href="/servicos/criacao-de-sites"><strong>Criação de sites</strong><span>Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.</span></a></li>
-        <li><a href="/servicos/landing-pages"><strong>Landing pages</strong><span>Páginas focadas em uma ação: comprar, pedir orçamento ou deixar um contato.</span></a></li>
-        <li><a href="/servicos/sistemas-sob-medida"><strong>Sistemas sob medida</strong><span>Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.</span></a></li>
-        <li><a href="/servicos/identidade-visual"><strong>Identidade visual</strong><span>A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.</span></a></li>
-        <li><a href="/servicos/marketing-digital"><strong>Marketing digital</strong><span>Instagram, TikTok e outros canais, com a mesma identidade em todos.</span></a></li>
-        <li><a href="/servicos/anuncios"><strong>Anúncios</strong><span>Anúncios para promover a sua empresa, com a identidade do site e das redes.</span></a></li>
-      </ul>
-
-      <h2>Da cidade para o Brasil todo</h2>
-      <p>Estar em Valparaíso de Goiás coloca a Prospect perto de quem empreende no Entorno e em Brasília. Mas o trabalho não depende de distância: a conversa começa pelo WhatsApp, e atendemos empresas de qualquer cidade do país.</p>
-
-      <h2>Para quem está começando</h2>
-      <p>Muita gente chega sem saber por onde começar. Tudo bem: a primeira etapa do trabalho é justamente entender o seu negócio. Depois a Prospect indica o primeiro passo, que pode ser a <a href="/servicos/identidade-visual">identidade visual</a>, um <a href="/servicos/criacao-de-sites">site</a> ou o <a href="/servicos/marketing-digital">marketing nas redes</a>.</p>
-
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li><strong>Descoberta.</strong> Entender o negócio, seus objetivos, público e desafios.</li>
-        <li><strong>Estratégia.</strong> Definir a direção, a estrutura, o design e a experiência.</li>
-        <li><strong>Desenvolvimento.</strong> Construir, testar, refinar e implementar a solução.</li>
-        <li><strong>Lançamento.</strong> Entregar e preparar o projeto para crescer.</li>
-      </ol>
-
-      <h2>Perguntas frequentes</h2>
-      <h3>A Prospect fica em Valparaíso de Goiás?</h3>
-      <p>Sim. A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal.</p>
-      <h3>Vocês atendem Brasília e outras cidades?</h3>
-      <p>Sim. A Prospect atende o Brasil todo. A conversa começa pelo WhatsApp, de onde você estiver.</p>
-      <h3>Quero abrir um negócio e não sei por onde começar. Vocês ajudam?</h3>
-      <p>Sim. A Prospect ajuda desde o começo, tanto na criação quanto na identidade visual.</p>
-
-      <section class="cta">
-        <h2>Vamos conversar sobre o seu projeto</h2>
-        <p>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
-        <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Sou%20de%20Valpara%C3%ADso%20de%20Goi%C3%A1s%20e%20quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+    <main id="main" class="sp">
+      <section class="sp-hero" id="top">
+        <nav class="crumbs" aria-label="Você está em" data-reveal>
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href="/servicos">Serviços</a></li>
+            <li aria-current="page">Valparaíso de Goiás</li>
+          </ol>
+        </nav>
+        <h1 class="sp-title">Agência de marketing e sites em Valparaíso de Goiás</h1>
+        <p class="sp-lead" data-reveal>A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal. Criamos sites, identidade visual, marketing e anúncios para empresas da cidade e de todo o Brasil.</p>
+        <div class="sp-ctas" data-reveal>
+          <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Sou%20de%20Valpara%C3%ADso%20de%20Goi%C3%A1s%20e%20quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+          <a class="btn btn--line" href="#saiba-mais">Saiba mais</a>
+        </div>
       </section>
-
-      <h2>Sites por segmento</h2>
-      <ul class="cards">
-        <li><a href="/servicos/site-para-construtora"><strong>Site para construtora e arquitetura</strong><span>Portfólio de obras e projetos, com pedido de orçamento.</span></a></li>
-        <li><a href="/servicos/site-para-imobiliaria"><strong>Site para imobiliária</strong><span>Busca de imóveis, página de cada imóvel e contato direto.</span></a></li>
-        <li><a href="/servicos/site-para-barbearia"><strong>Site para barbearia</strong><span>Agendamento à vista, serviços, fotos e endereço.</span></a></li>
-        <li><a href="/servicos/site-para-restaurante"><strong>Site para restaurante</strong><span>Cardápio no celular, reservas, fotos e endereço.</span></a></li>
-        <li><a href="/servicos/site-para-clinica-de-estetica"><strong>Site para clínica de estética</strong><span>Procedimentos, profissionais e agendamento de avaliação.</span></a></li>
-        <li><a href="/servicos/site-para-academia"><strong>Site para academia</strong><span>Modalidades, horários, planos e aula experimental.</span></a></li>
-        <li><a href="/servicos/site-para-concessionaria"><strong>Site para concessionária e loja de veículos</strong><span>Estoque, ficha de cada veículo e test drive.</span></a></li>
-        <li><a href="/servicos/site-para-loja-de-roupas"><strong>Site para loja de roupas e moda</strong><span>Coleções, lookbook e a mesma identidade das redes.</span></a></li>
-      </ul>
+      <section class="sp-sec" id="saiba-mais">
+        <h2>O que fazemos</h2>
+        <ul class="sp-links">
+          <li><a href="/servicos/criacao-de-sites"><strong>Criação de sites</strong><span>Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.</span></a></li>
+          <li><a href="/servicos/landing-pages"><strong>Landing pages</strong><span>Páginas focadas em uma ação: comprar, pedir orçamento ou deixar um contato.</span></a></li>
+          <li><a href="/servicos/sistemas-sob-medida"><strong>Sistemas sob medida</strong><span>Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.</span></a></li>
+          <li><a href="/servicos/identidade-visual"><strong>Identidade visual</strong><span>A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.</span></a></li>
+          <li><a href="/servicos/marketing-digital"><strong>Marketing digital</strong><span>Instagram, TikTok e outros canais, com a mesma identidade em todos.</span></a></li>
+          <li><a href="/servicos/anuncios"><strong>Anúncios</strong><span>Anúncios para promover a sua empresa, com a identidade do site e das redes.</span></a></li>
+        </ul>
+      </section>
+      <section class="sp-sec">
+        <h2>Da cidade para o Brasil todo</h2>
+        <div class="sp-body" data-reveal>
+          <p>Estar em Valparaíso de Goiás coloca a Prospect perto de quem empreende no Entorno e em Brasília. Mas o trabalho não depende de distância: a conversa começa pelo WhatsApp, e atendemos empresas de qualquer cidade do país.</p>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>Para quem está começando</h2>
+        <div class="sp-body" data-reveal>
+          <p>Muita gente chega sem saber por onde começar. Tudo bem: a primeira etapa do trabalho é justamente entender o seu negócio. Depois a Prospect indica o primeiro passo, que pode ser a <a href="/servicos/identidade-visual">identidade visual</a>, um <a href="/servicos/criacao-de-sites">site</a> ou o <a href="/servicos/marketing-digital">marketing nas redes</a>.</p>
+        </div>
+      </section>
+      <section class="sp-sec sp-sec--wide">
+        <h2>Como funciona</h2>
+        <ol class="sp-steps" data-reveal>
+          <li><strong>Descoberta</strong>Entender o negócio, seus objetivos, público e desafios.</li>
+          <li><strong>Estratégia</strong>Definir a direção, a estrutura, o design e a experiência.</li>
+          <li><strong>Desenvolvimento</strong>Construir, testar, refinar e implementar a solução.</li>
+          <li><strong>Lançamento</strong>Entregar e preparar o projeto para crescer.</li>
+        </ol>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div data-reveal>
+          <details>
+            <summary>A Prospect fica em Valparaíso de Goiás?</summary>
+            <p>Sim. A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem Brasília e outras cidades?</summary>
+            <p>Sim. A Prospect atende o Brasil todo. A conversa começa pelo WhatsApp, de onde você estiver.</p>
+          </details>
+          <details>
+            <summary>Quero abrir um negócio e não sei por onde começar. Vocês ajudam?</summary>
+            <p>Sim. A Prospect ajuda desde o começo, tanto na criação quanto na identidade visual.</p>
+          </details>
+        </div>
+      </section>
+      <section class="fin sp-cta" aria-labelledby="cta-title">
+        <h2 class="fin-title" id="cta-title">Vamos conversar sobre o seu projeto.</h2>
+        <p class="fin-sub" data-reveal>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
+        <a class="btn btn--solid btn--big" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Sou%20de%20Valpara%C3%ADso%20de%20Goi%C3%A1s%20e%20quero%20iniciar%20um%20projeto." rel="noopener noreferrer" data-reveal>Iniciar um projeto</a>
+      </section>
+      <section class="sp-sec">
+        <h2>Sites por segmento</h2>
+        <ul class="sp-links">
+          <li><a href="/servicos/site-para-construtora"><strong>Site para construtora e arquitetura</strong><span>Portfólio de obras e projetos, com pedido de orçamento.</span></a></li>
+          <li><a href="/servicos/site-para-imobiliaria"><strong>Site para imobiliária</strong><span>Busca de imóveis, página de cada imóvel e contato direto.</span></a></li>
+          <li><a href="/servicos/site-para-barbearia"><strong>Site para barbearia</strong><span>Agendamento à vista, serviços, fotos e endereço.</span></a></li>
+          <li><a href="/servicos/site-para-restaurante"><strong>Site para restaurante</strong><span>Cardápio no celular, reservas, fotos e endereço.</span></a></li>
+          <li><a href="/servicos/site-para-clinica-de-estetica"><strong>Site para clínica de estética</strong><span>Procedimentos, profissionais e agendamento de avaliação.</span></a></li>
+          <li><a href="/servicos/site-para-academia"><strong>Site para academia</strong><span>Modalidades, horários, planos e aula experimental.</span></a></li>
+          <li><a href="/servicos/site-para-concessionaria"><strong>Site para concessionária e loja de veículos</strong><span>Estoque, ficha de cada veículo e test drive.</span></a></li>
+          <li><a href="/servicos/site-para-loja-de-roupas"><strong>Site para loja de roupas e moda</strong><span>Coleções, lookbook e a mesma identidade das redes.</span></a></li>
+        </ul>
+      </section>
     </main>
 
-    <footer>
+    <div id="foot-root"></div>
+    <footer class="sp-static-foot static-chrome">
       <nav aria-label="Serviços">
         <a href="/servicos">Serviços</a>
         <a href="/servicos/criacao-de-sites">Criação de sites</a>
@@ -193,5 +218,6 @@
       </nav>
       <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
+    <script type="module" src="/src/subpage.tsx"></script>
   </body>
 </html>

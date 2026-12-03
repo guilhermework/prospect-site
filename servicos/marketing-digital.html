@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Marketing digital para empresas | Prospect</title>
     <meta name="description" content="Marketing digital no Instagram, no TikTok ou em qualquer canal em que o seu negócio queira aparecer, com a mesma identidade visual em todos eles." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -93,69 +93,96 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/src/styles/service.css" />
+    <link rel="stylesheet" href="/src/styles/subpage.css" />
   </head>
-  <body>
-    <header class="bar">
+  <body data-page="sub">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div id="nav-root"></div>
+    <header class="bar static-chrome">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20iniciar%20um%20projeto." rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
-    <main>
-      <nav class="crumbs" aria-label="Você está em">
-        <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/servicos">Serviços</a></li>
-          <li aria-current="page">Marketing digital</li>
-        </ol>
-      </nav>
-
-      <h1>Marketing digital para empresas</h1>
-      <p class="lead">A Prospect faz marketing no Instagram, no TikTok ou em qualquer outro canal em que o seu negócio queira aparecer, com a mesma identidade em todos eles.</p>
-      <img class="photo" src="/services/marketing.webp" srcset="/services/marketing-sm.webp 800w, /services/marketing.webp 1600w" sizes="(min-width: 44rem) 41.5rem, 100vw" alt="" width="1600" height="1000" />
-
-      <h2>Onde trabalhamos</h2>
-      <ul class="list">
-        <li><strong>Instagram.</strong></li>
-        <li><strong>TikTok.</strong></li>
-        <li><strong>Outros canais</strong> em que o seu público esteja.</li>
-      </ul>
-
-      <h2>Uma marca só em todos os canais</h2>
-      <p>Cada rede tem o seu formato, mas a marca precisa ser reconhecida em todas. O marketing da Prospect usa a mesma <a href="/servicos/identidade-visual">identidade visual</a> do site e dos <a href="/servicos/anuncios">anúncios</a>, para que quem encontra a empresa em um lugar a reconheça no outro.</p>
-
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li><strong>Descoberta.</strong> Entender o negócio, seus objetivos, público e desafios.</li>
-        <li><strong>Estratégia.</strong> Definir a direção, a estrutura, o design e a experiência.</li>
-        <li><strong>Desenvolvimento.</strong> Construir, testar, refinar e implementar a solução.</li>
-        <li><strong>Lançamento.</strong> Entregar e preparar o projeto para crescer.</li>
-      </ol>
-
-      <h2>Perguntas frequentes</h2>
-      <h3>Em quais redes vocês trabalham?</h3>
-      <p>Instagram, TikTok e outros canais em que o seu negócio queira aparecer. Conte onde está o seu público.</p>
-      <h3>Preciso ter identidade visual antes?</h3>
-      <p>Não. Se a marca ainda não tiver uma, a Prospect cria a identidade visual junto.</p>
-      <h3>Como começo?</h3>
-      <p>Mande uma mensagem pelo WhatsApp contando sobre o seu negócio e as redes que você usa hoje.</p>
-
-      <section class="cta">
-        <h2>Vamos conversar sobre o seu projeto</h2>
-        <p>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
-        <a class="btn" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20conversar%20sobre%20marketing%20para%20a%20minha%20empresa." rel="noopener noreferrer">Iniciar um projeto</a>
+    <main id="main" class="sp">
+      <section class="sp-hero" id="top">
+        <nav class="crumbs" aria-label="Você está em" data-reveal>
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href="/servicos">Serviços</a></li>
+            <li aria-current="page">Marketing digital</li>
+          </ol>
+        </nav>
+        <h1 class="sp-title">Marketing digital para empresas</h1>
+        <p class="sp-lead" data-reveal>A Prospect faz marketing no Instagram, no TikTok ou em qualquer outro canal em que o seu negócio queira aparecer, com a mesma identidade em todos eles.</p>
+        <div class="sp-ctas" data-reveal>
+          <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20conversar%20sobre%20marketing%20para%20a%20minha%20empresa." rel="noopener noreferrer">Iniciar um projeto</a>
+          <a class="btn btn--line" href="#saiba-mais">Saiba mais</a>
+        </div>
       </section>
-
-      <h2>Outros serviços da Prospect</h2>
-      <ul class="cards">
-        <li><a href="/servicos/criacao-de-sites"><strong>Criação de sites</strong><span>Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.</span></a></li>
-        <li><a href="/servicos/landing-pages"><strong>Landing pages</strong><span>Páginas focadas em uma ação: comprar, pedir orçamento ou deixar um contato.</span></a></li>
-        <li><a href="/servicos/sistemas-sob-medida"><strong>Sistemas sob medida</strong><span>Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.</span></a></li>
-        <li><a href="/servicos/identidade-visual"><strong>Identidade visual</strong><span>A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.</span></a></li>
-        <li><a href="/servicos/anuncios"><strong>Anúncios</strong><span>Anúncios para promover a sua empresa, com a identidade do site e das redes.</span></a></li>
-      </ul>
+      <figure class="sp-plate" aria-hidden="true">
+        <img src="/services/marketing.webp" srcset="/services/marketing-sm.webp 800w, /services/marketing.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" data-liquid="" />
+        <span class="svc-shutter"></span>
+      </figure>
+      <section class="sp-sec" id="saiba-mais">
+        <h2>Onde trabalhamos</h2>
+        <div class="sp-body" data-reveal>
+          <ul class="sp-list">
+          <li><strong>Instagram.</strong></li>
+          <li><strong>TikTok.</strong></li>
+          <li><strong>Outros canais</strong> em que o seu público esteja.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="sp-sec">
+        <h2>Uma marca só em todos os canais</h2>
+        <div class="sp-body" data-reveal>
+          <p>Cada rede tem o seu formato, mas a marca precisa ser reconhecida em todas. O marketing da Prospect usa a mesma <a href="/servicos/identidade-visual">identidade visual</a> do site e dos <a href="/servicos/anuncios">anúncios</a>, para que quem encontra a empresa em um lugar a reconheça no outro.</p>
+        </div>
+      </section>
+      <section class="sp-sec sp-sec--wide">
+        <h2>Como funciona</h2>
+        <ol class="sp-steps" data-reveal>
+          <li><strong>Descoberta</strong>Entender o negócio, seus objetivos, público e desafios.</li>
+          <li><strong>Estratégia</strong>Definir a direção, a estrutura, o design e a experiência.</li>
+          <li><strong>Desenvolvimento</strong>Construir, testar, refinar e implementar a solução.</li>
+          <li><strong>Lançamento</strong>Entregar e preparar o projeto para crescer.</li>
+        </ol>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div data-reveal>
+          <details>
+            <summary>Em quais redes vocês trabalham?</summary>
+            <p>Instagram, TikTok e outros canais em que o seu negócio queira aparecer. Conte onde está o seu público.</p>
+          </details>
+          <details>
+            <summary>Preciso ter identidade visual antes?</summary>
+            <p>Não. Se a marca ainda não tiver uma, a Prospect cria a identidade visual junto.</p>
+          </details>
+          <details>
+            <summary>Como começo?</summary>
+            <p>Mande uma mensagem pelo WhatsApp contando sobre o seu negócio e as redes que você usa hoje.</p>
+          </details>
+        </div>
+      </section>
+      <section class="fin sp-cta" aria-labelledby="cta-title">
+        <h2 class="fin-title" id="cta-title">Vamos conversar sobre o seu projeto.</h2>
+        <p class="fin-sub" data-reveal>A conversa começa pelo WhatsApp. Conte sobre o seu negócio e o que você precisa.</p>
+        <a class="btn btn--solid btn--big" href="https://wa.me/5561995662684?text=Ol%C3%A1%2C%20Prospect!%20Quero%20conversar%20sobre%20marketing%20para%20a%20minha%20empresa." rel="noopener noreferrer" data-reveal>Iniciar um projeto</a>
+      </section>
+      <section class="sp-sec">
+        <h2>Outros serviços</h2>
+        <ul class="sp-links">
+          <li><a href="/servicos/criacao-de-sites"><strong>Criação de sites</strong><span>Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.</span></a></li>
+          <li><a href="/servicos/landing-pages"><strong>Landing pages</strong><span>Páginas focadas em uma ação: comprar, pedir orçamento ou deixar um contato.</span></a></li>
+          <li><a href="/servicos/sistemas-sob-medida"><strong>Sistemas sob medida</strong><span>Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.</span></a></li>
+          <li><a href="/servicos/identidade-visual"><strong>Identidade visual</strong><span>A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.</span></a></li>
+          <li><a href="/servicos/anuncios"><strong>Anúncios</strong><span>Anúncios para promover a sua empresa, com a identidade do site e das redes.</span></a></li>
+        </ul>
+      </section>
     </main>
 
-    <footer>
+    <div id="foot-root"></div>
+    <footer class="sp-static-foot static-chrome">
       <nav aria-label="Serviços">
         <a href="/servicos">Serviços</a>
         <a href="/servicos/criacao-de-sites">Criação de sites</a>
@@ -175,5 +202,6 @@
       </nav>
       <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
+    <script type="module" src="/src/subpage.tsx"></script>
   </body>
 </html>
