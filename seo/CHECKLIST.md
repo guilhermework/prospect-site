@@ -22,6 +22,7 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 - [x] Colar o código de verificação do Google em `site.config.json` → `verification.google`
 - [x] Home no Google (confirmado na Inspeção de URL)
 - [ ] Conferir `/en` e as 6 páginas de serviço na Inspeção de URL em 3 a 7 dias
+- [ ] Pedir indexação das 8 páginas `/servicos/site-para-...` (cota diária do Search Console acabou em 03/12/2026)
 - [ ] Criar ou revisar o perfil da empresa no Google (Google Business Profile)
 - [x] Instagram @prospect.work ligado ao site (`social` em `site.config.json`)
 - [ ] Ligar os outros perfis quando existirem (LinkedIn, Behance, TikTok, Facebook)
