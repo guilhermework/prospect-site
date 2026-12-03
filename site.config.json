@@ -3,7 +3,7 @@
   "whatsapp": "5561995662684",
   "whatsappDisplay": "+55 61 99566-2684",
   "email": "",
-  "social": [],
+  "social": [{ "label": "Instagram", "url": "https://www.instagram.com/prospect.work/" }],
   "verification": { "google": "8PLuXOrQafxIoqxcJPEG1ItbMjYxshzCrr_blrhJe18", "bing": "" },
   "team": [],
   "timeline": { "pt": "", "en": "" },
