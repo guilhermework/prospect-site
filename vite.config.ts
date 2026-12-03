@@ -1,11 +1,19 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import site from './site.config.json' with { type: 'json' }
 import vercel from './vercel.json' with { type: 'json' }
 
 const base = (process.env.SITE_URL || site.siteUrl || '').replace(/\/$/, '')
+
+/** The plain-HTML service pages in servicos/ (index.html is the /servicos hub), as [file, address]. */
+const root = fileURLToPath(new URL('.', import.meta.url))
+const SERVICE_PAGES: [string, string][] = readdirSync(join(root, 'servicos'))
+  .filter((f) => f.endsWith('.html'))
+  .sort()
+  .map((f) => [`servicos/${f}`, f === 'index.html' ? '/servicos' : `/servicos/${f.replace(/\.html$/, '')}`])
 
 /** Head and no-script text of the English page, as [Portuguese in index.html, English]. */
 const ENGLISH: [string, string][] = [
@@ -51,10 +59,11 @@ function seo(): Plugin {
         // business e-mail and social profiles join the organization in the structured data once they exist
         out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open: string, json: string, close: string) => {
           const data = JSON.parse(json)
-          const org = (data['@graph'] as Record<string, unknown>[]).find((node) => node['@type'] === 'Organization')!
+          // only the home describes the organization; the service pages just point at it
+          const org = (data['@graph'] as Record<string, unknown>[]).find((node) => node['@type'] === 'Organization')
           const social = (site.social as { url: string }[]).map((s) => s.url)
-          if (social.length) org.sameAs = social
-          if (site.email) org.email = site.email
+          if (org && social.length) org.sameAs = social
+          if (org && site.email) org.email = site.email
           return open + JSON.stringify(data) + close
         })
         // Search Console and Bing Webmaster verification codes, filled in site.config.json
@@ -86,7 +95,12 @@ function seo(): Plugin {
         source:
           `<?xml version="1.0" encoding="UTF-8"?>\n` +
           `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-          [url('/', '1.0', alternates), url('/en', '0.9', alternates), url('/privacidade', '0.2')].join('\n') +
+          [
+            url('/', '1.0', alternates),
+            url('/en', '0.9', alternates),
+            ...SERVICE_PAGES.map(([, path]) => url(path, '0.8')),
+            url('/privacidade', '0.2'),
+          ].join('\n') +
           `\n</urlset>\n`,
       })
     },
@@ -110,7 +124,12 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rollupOptions: {
-      input: { main: 'index.html', notFound: '404.html', privacy: 'privacidade.html' },
+      input: {
+        main: 'index.html',
+        notFound: '404.html',
+        privacy: 'privacidade.html',
+        ...Object.fromEntries(SERVICE_PAGES.map(([file, path]) => [path.slice(1).replace(/\//g, '-'), file])),
+      },
     },
   },
   // the local preview sends the same security headers as production

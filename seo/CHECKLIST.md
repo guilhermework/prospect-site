@@ -30,7 +30,10 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 
 ## Conteúdo (depende de aprovação dos textos)
 
-- [ ] Página própria para cada serviço (`/sites`, `/identidade-visual`, `/landing-pages`, `/sistemas`, `/anuncios`)
+- [x] Página própria para cada serviço, em `/servicos/...`, e a página `/servicos` (03/12/2026)
+- [ ] Revisar os textos das páginas de serviço (arquivos em `servicos/`)
+- [ ] Dizer com quais plataformas de anúncio a Prospect trabalha, para citar na página de anúncios
+- [ ] Página de “Soluções digitais” quando houver entregáveis definidos
 - [ ] Um trabalho real, com nome do cliente e resultado
 - [ ] Desempenho no celular: Lighthouse em 60, com a cena 3D pesada; medir de novo depois
 

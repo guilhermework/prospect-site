@@ -2,14 +2,15 @@ palavra_chave,grupo,pagina_alvo,prioridade,volume_mensal,posicao_atual,data_medi
 prospectwork,marca,/,alta,,,,"Domínio do site. Deve ser o primeiro resultado sempre."
 prospect estúdio digital,marca,/,alta,,,,"Descreve a empresa. Meta de curto prazo (semanas a poucos meses)."
 prospect estúdio,marca,/,alta,,,,"Variação da anterior."
-prospect sites,marca,/,alta,,,,"Marca + serviço."
-prospect identidade visual,marca,/,média,,,,"Marca + serviço."
+prospect sites,marca,/servicos/criacao-de-sites,alta,,,,"Marca + serviço."
+prospect identidade visual,marca,/servicos/identidade-visual,média,,,,"Marca + serviço."
+prospect serviços,marca,/servicos,média,,,,"Página que reúne os serviços."
 prospect work,marca,/,alta,,,,"Igual ao domínio com espaço. Ver se a marca usa esse nome."
 prospect,marca,/,alta,,,,"Termo genérico e muito disputado. Meta de longo prazo, depende de sinais de marca (ver ANALISE-INICIAL.md)."
-criação de sites para empresas,serviço,/,alta,,,,"Hoje atendido só pela home. Ganha página própria em /sites."
-identidade visual para empresas,serviço,/,alta,,,,"Ganha página própria em /identidade-visual."
-criação de landing page,serviço,/,média,,,,"Ganha página própria em /landing-pages."
-criação de sistemas sob medida,serviço,/,média,,,,"Ganha página própria em /sistemas."
-agência de marketing digital,serviço,/,média,,,,"Concorrência alta. Avaliar depois das páginas de serviço."
-gestão de anúncios,serviço,/,média,,,,"Ganha página própria em /anuncios. Confirmar o escopo do serviço antes."
-estúdio de design digital,serviço,/,baixa,,,,"Termo amplo."
+criação de sites para empresas,serviço,/servicos/criacao-de-sites,alta,,,,
+criação de landing page,serviço,/servicos/landing-pages,média,,,,
+sistemas sob medida,serviço,/servicos/sistemas-sob-medida,média,,,,
+identidade visual para empresas,serviço,/servicos/identidade-visual,alta,,,,
+marketing digital para empresas,serviço,/servicos/marketing-digital,média,,,,"Concorrência alta."
+anúncios online para empresas,serviço,/servicos/anuncios,média,,,,"Confirmar com quais plataformas a Prospect trabalha e citar na página."
+estúdio de design digital,serviço,/servicos,baixa,,,,"Termo amplo."
