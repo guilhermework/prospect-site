@@ -75,7 +75,8 @@ Vercel and Netlify. `vercel.json` sets the security headers and the immutable ca
 
 - Showcase photography: Unsplash (Unsplash License), converted to grayscale WebP.
 - Service photography (`public/services/`), Unsplash License, cropped to 16:10 and
-  converted to grayscale WebP:
+  converted to grayscale WebP. The `-color.webp` files are the same crops in colour, shown
+  where the cursor passes (and in full after a click):
   [sites](https://unsplash.com/photos/JVSgcV8_vb4),
   [landing pages](https://unsplash.com/photos/nT4WsKUoLo4),
   [systems](https://unsplash.com/photos/DuHKoV44prg),

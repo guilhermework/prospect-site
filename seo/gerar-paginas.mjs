@@ -4,11 +4,12 @@
 //   npm run seo:paginas
 //
 // Depois confira o resultado em servicos/ e rode npm run build.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'servicos')
+const publicDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 mkdirSync(out, { recursive: true })
 
 const WA = '5561995662684'
@@ -452,8 +453,10 @@ ${crumbsList.map(([name, href]) => (href ? `            <li><a href="${href}">${
         </div>
       </section>
 `
+/** The colour version (hover burn reveal) exists only for the service photos, not for the showcase ones. */
+const colour = (src) => (existsSync(join(publicDir, `${src}-color.webp`)) ? ` data-color="/${src}-color.webp"` : '')
 const photo = ([src, w, h]) => `      <figure class="sp-plate" aria-hidden="true">
-        <img src="/${src}.webp" srcset="/${src}-sm.webp 800w, /${src}.webp 1600w" sizes="100vw" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" data-liquid="" />
+        <img src="/${src}.webp" srcset="/${src}-sm.webp 800w, /${src}.webp 1600w" sizes="100vw" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" data-liquid=""${colour(src)} />
         <span class="svc-shutter"></span>
       </figure>
 `

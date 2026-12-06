@@ -71,6 +71,7 @@ export function Services() {
                 loading="lazy"
                 decoding="async"
                 data-liquid=""
+                data-color={`/services/${img.name}-color.webp`}
               />
               <span className="svc-shutter" />
             </figure>

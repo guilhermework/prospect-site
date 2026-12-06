@@ -5,6 +5,10 @@ ajuda a saber o que foi feito antes.
 
 ## 06/12/2026
 
+- Fotos dos serviços (home e páginas de `servicos/`): ao passar o mouse, a foto em preto e branco
+  ganha as cores originais só por onde o cursor passa, com borda de papel queimado, e volta ao
+  cinza aos poucos. Um clique queima a foto inteira para a cor. Fotos coloridas em
+  `public/services/*-color.webp`, carregadas só no primeiro hover (não pesam no carregamento).
 - Publicado: a troca de nome para “Prospect Work” (entrada de 05/12), o logotipo com “WORK”
   menor ao lado de “PROSPECT” e o tema de Natal (liga e desliga em `src/natal.ts`).
 - Link “Avalie a gente no Google” no rodapé e no menu, para a ficha

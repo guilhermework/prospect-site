@@ -1,6 +1,8 @@
 /**
  * Liquid hover distortion for any image marked with `data-liquid`
- * (on the <img> itself or on a wrapper).
+ * (on the <img> itself or on a wrapper). An image that also has `data-color` (the URL of its
+ * colour version) burns to colour only where the cursor passes, and that trail fades back to grey.
+ * A click burns the whole photo open; it closes again when the cursor leaves.
  *
  * Two WebGL canvases are shared by the whole page: one follows the cursor while
  * the other lets the previous image settle. A canvas is laid inside the DOM next
@@ -95,9 +97,13 @@ export function initLiquid() {
         continue
       }
       let energy = 1
-      for (let i = 0; i < steps; i++) energy = s.membrane.step(s.presence)
-      if (s.presence === 0 && steps > 0 && energy < 0.0016) {
-        s.release() // fully recovered: the untouched image shows again
+      let burning = true
+      for (let i = 0; i < steps; i++) {
+        energy = s.membrane.step(s.presence)
+        burning = s.burnStep(s.presence)
+      }
+      if (s.presence === 0 && steps > 0 && energy < 0.0016 && !burning) {
+        s.release() // fully recovered and the burn closed: the untouched image shows again
         continue
       }
       s.draw(time)
@@ -123,6 +129,15 @@ export function initLiquid() {
     pointer.y = t.clientY
     pointer.active = true
     update()
+  }
+  // a click (or a tap) burns the whole photo open
+  const onClick = (e: MouseEvent) => {
+    pointer.x = e.clientX
+    pointer.y = e.clientY
+    pointer.active = true
+    update()
+    const img = imageAt(e.clientX, e.clientY)
+    if (img && current?.img === img) current.ignite(...locate(img))
   }
   const onLeave = () => {
     pointer.active = false
@@ -153,6 +168,7 @@ export function initLiquid() {
   window.addEventListener('touchend', onLeave, passive)
   window.addEventListener('touchcancel', onLeave, passive)
   window.addEventListener('scroll', onScroll, passive)
+  window.addEventListener('click', onClick, passive)
   window.addEventListener('resize', onResize)
   document.documentElement.addEventListener('pointerleave', onLeave)
 
@@ -165,6 +181,7 @@ export function initLiquid() {
     window.removeEventListener('touchend', onLeave)
     window.removeEventListener('touchcancel', onLeave)
     window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('click', onClick)
     window.removeEventListener('resize', onResize)
     document.documentElement.removeEventListener('pointerleave', onLeave)
     surfaces.forEach((s) => s.destroy())
