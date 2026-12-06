@@ -1,4 +1,5 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion'
 import { Pending } from '../components/Pending'
 import { CONTENT } from '../content'
 import { useI18n } from '../i18n'
@@ -14,13 +15,17 @@ export function Faq() {
     <section className="faq" id="faq" tabIndex={-1} aria-labelledby="faq-title">
       <h2 id="faq-title">{t.faq.title}</h2>
       <div>
-        {items.map((it) => (
-          // opening an answer moves everything below it
-          <details key={it.q} onToggle={() => ScrollTrigger.refresh()}>
-            <summary>{it.q}</summary>
-            <p>{it.a}</p>
-          </details>
-        ))}
+        {/* several answers can stay open; opening one moves everything below it, so wait for the panel to finish */}
+        <Accordion multiple onValueChange={() => window.setTimeout(() => ScrollTrigger.refresh(), 240)}>
+          {items.map((it, i) => (
+            <AccordionItem key={it.q} value={String(i)} className="faq-item">
+              <AccordionTrigger className="faq-q">{it.q}</AccordionTrigger>
+              <AccordionContent className="faq-a">
+                <p>{it.a}</p>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
         {!timeline && <Pending what={t.pending.timeline} />}
         {!price && <Pending what={t.pending.price} />}
       </div>

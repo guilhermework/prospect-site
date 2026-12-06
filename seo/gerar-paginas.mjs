@@ -29,12 +29,12 @@ const services = [
     slug: 'criacao-de-sites',
     name: 'Criação de sites',
     image: ['services/sites', 1600, 1000],
-    title: 'Criação de sites para empresas | Prospect',
-    description: 'Criação de sites para empresas: design e desenvolvimento pensados para comunicar valor, passar credibilidade e gerar oportunidades. Fale com a Prospect.',
+    title: 'Criação de sites para empresas | Prospect Work',
+    description: 'Criação de sites para empresas: design e desenvolvimento pensados para comunicar valor, passar credibilidade e gerar oportunidades. Fale com a Prospect Work.',
     h1: 'Criação de sites para empresas',
-    lead: 'Muitas vezes o site é o primeiro contato de alguém com o seu negócio. A Prospect desenha e desenvolve sites pensados para comunicar valor, construir credibilidade e gerar oportunidades.',
+    lead: 'Muitas vezes o site é o primeiro contato de alguém com o seu negócio. A Prospect Work desenha e desenvolve sites pensados para comunicar valor, construir credibilidade e gerar oportunidades.',
     card: 'Design e desenvolvimento de sites que apresentam a empresa e geram oportunidades.',
-    message: 'Olá, Prospect! Quero criar um site.',
+    message: 'Olá, Prospect Work! Quero criar um site.',
     body: () => `
       <h2>O que entregamos</h2>
       <ul class="list">
@@ -54,7 +54,7 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
       <h2>Site ou landing page?</h2>
       <p>O site apresenta a empresa inteira: quem vocês são, o que fazem e como falar com vocês. A <a href="/servicos/landing-pages">landing page</a> é uma página só, com um objetivo só, como vender um produto ou receber contatos de uma campanha. Quem vai rodar <a href="/servicos/anuncios">anúncios</a> costuma precisar das duas.</p>`,
     faq: [
-      ['O site é feito sob medida?', 'Sim. O design e o desenvolvimento são feitos pela Prospect a partir do seu negócio, depois de uma etapa de Descoberta.'],
+      ['O site é feito sob medida?', 'Sim. O design e o desenvolvimento são feitos pela Prospect Work a partir do seu negócio, depois de uma etapa de Descoberta.'],
       ['Vocês também fazem a identidade visual?', 'Sim. A identidade visual pode ser criada junto com o site, para que os dois saiam iguais desde o começo.'],
       ['Como começo?', 'Mande uma mensagem pelo WhatsApp contando sobre o seu negócio e o que você precisa.'],
     ],
@@ -63,12 +63,12 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
     slug: 'landing-pages',
     name: 'Landing pages',
     image: ['services/landing', 1600, 1000],
-    title: 'Criação de landing pages | Prospect',
-    description: 'Criação de landing pages: páginas focadas em uma ação só, como comprar, pedir um orçamento ou deixar um contato. Design e desenvolvimento pela Prospect.',
+    title: 'Criação de landing pages | Prospect Work',
+    description: 'Criação de landing pages: páginas focadas em uma ação só, como comprar, pedir um orçamento ou deixar um contato. Design e desenvolvimento pela Prospect Work.',
     h1: 'Criação de landing pages',
-    lead: 'Uma landing page tem um objetivo só. A Prospect cria experiências focadas, desenhadas para conduzir o visitante a uma ação específica.',
+    lead: 'Uma landing page tem um objetivo só. A Prospect Work cria experiências focadas, desenhadas para conduzir o visitante a uma ação específica.',
     card: 'Páginas focadas em uma ação: comprar, pedir orçamento ou deixar um contato.',
-    message: 'Olá, Prospect! Quero criar uma landing page.',
+    message: 'Olá, Prospect Work! Quero criar uma landing page.',
     body: () => `
       <h2>O que entregamos</h2>
       <ul class="list">
@@ -88,7 +88,7 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
       <p>Se a ideia é apresentar a empresa inteira, o caminho é um <a href="/servicos/criacao-de-sites">site</a>. Se a ideia é fazer uma pessoa tomar uma decisão, a landing page funciona melhor, porque não tira a atenção dela com outros assuntos.</p>`,
     faq: [
       ['Qual a diferença entre landing page e site?', 'O site apresenta a empresa inteira. A landing page tem um objetivo só e leva o visitante direto a uma ação.'],
-      ['Dá para usar a landing page com anúncios?', 'Sim, esse é um dos usos mais comuns. A Prospect também roda os anúncios, com a mesma identidade visual da página.'],
+      ['Dá para usar a landing page com anúncios?', 'Sim, esse é um dos usos mais comuns. A Prospect Work também roda os anúncios, com a mesma identidade visual da página.'],
       ['Como começo?', 'Mande uma mensagem pelo WhatsApp contando o que você quer divulgar.'],
     ],
   },
@@ -96,12 +96,12 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
     slug: 'sistemas-sob-medida',
     name: 'Sistemas sob medida',
     image: ['services/systems', 1600, 1000],
-    title: 'Sistemas sob medida para empresas | Prospect',
-    description: 'Sistemas sob medida: plataformas, painéis e ferramentas construídos em torno das necessidades do seu negócio. Conte o problema para a Prospect.',
+    title: 'Sistemas sob medida para empresas | Prospect Work',
+    description: 'Sistemas sob medida: plataformas, painéis e ferramentas construídos em torno das necessidades do seu negócio. Conte o problema para a Prospect Work.',
     h1: 'Sistemas sob medida para empresas',
-    lead: 'Quando uma ferramenta pronta não resolve, a Prospect constrói plataformas, painéis e ferramentas sob medida, em torno das necessidades do negócio.',
+    lead: 'Quando uma ferramenta pronta não resolve, a Prospect Work constrói plataformas, painéis e ferramentas sob medida, em torno das necessidades do negócio.',
     card: 'Plataformas, painéis e ferramentas feitos para o jeito que o seu negócio funciona.',
-    message: 'Olá, Prospect! Quero conversar sobre um sistema sob medida.',
+    message: 'Olá, Prospect Work! Quero conversar sobre um sistema sob medida.',
     body: () => `
       <h2>O que entregamos</h2>
       <ul class="list">
@@ -111,10 +111,10 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
       </ul>
 
       <h2>Começa pelo problema, não pelo código</h2>
-      <p>Antes de construir qualquer coisa, a Prospect entende como o seu negócio funciona hoje e onde está a dificuldade. A definição do sistema sai dessa conversa, na etapa de Estratégia. Você não precisa chegar sabendo exatamente o que quer.</p>`,
+      <p>Antes de construir qualquer coisa, a Prospect Work entende como o seu negócio funciona hoje e onde está a dificuldade. A definição do sistema sai dessa conversa, na etapa de Estratégia. Você não precisa chegar sabendo exatamente o que quer.</p>`,
     faq: [
       ['Preciso saber exatamente o que quero?', 'Não. Conte o problema que você quer resolver. Definir o sistema faz parte do trabalho.'],
-      ['O sistema pode ter a cara da minha marca?', 'Sim. A Prospect também cuida de identidade visual e aplica a mesma linguagem nas telas do sistema.'],
+      ['O sistema pode ter a cara da minha marca?', 'Sim. A Prospect Work também cuida de identidade visual e aplica a mesma linguagem nas telas do sistema.'],
       ['Como começo?', 'Mande uma mensagem pelo WhatsApp contando como o seu negócio funciona e o que está difícil hoje.'],
     ],
   },
@@ -122,12 +122,12 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
     slug: 'identidade-visual',
     name: 'Identidade visual',
     image: ['services/identity', 1600, 1000],
-    title: 'Identidade visual para empresas | Prospect',
+    title: 'Identidade visual para empresas | Prospect Work',
     description: 'Identidade visual para empresas, aplicada ao site, ao Instagram, ao TikTok e a onde mais a marca aparecer. Para quem está começando ou quer se organizar.',
     h1: 'Identidade visual para empresas',
-    lead: 'A Prospect cria a identidade visual da empresa inteira e aplica essa identidade ao site, ao Instagram, ao TikTok e a onde mais a marca aparecer.',
+    lead: 'A Prospect Work cria a identidade visual da empresa inteira e aplica essa identidade ao site, ao Instagram, ao TikTok e a onde mais a marca aparecer.',
     card: 'A cara da sua marca, igual no site, nas redes e onde mais ela aparecer.',
-    message: 'Olá, Prospect! Quero criar a identidade visual da minha empresa.',
+    message: 'Olá, Prospect Work! Quero criar a identidade visual da minha empresa.',
     body: () => `
       <h2>O que entregamos</h2>
       <ul class="list">
@@ -142,7 +142,7 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
       <h2>Para quem é</h2>
       <p>Para quem quer abrir uma empresa e não sabe por onde começar: a identidade costuma ser o primeiro passo. E para quem já tem um negócio e quer organizar a forma como ele aparece.</p>`,
     faq: [
-      ['Ainda não abri a empresa. Vocês ajudam?', 'Sim. A Prospect ajuda desde o começo, tanto na criação quanto na identidade visual.'],
+      ['Ainda não abri a empresa. Vocês ajudam?', 'Sim. A Prospect Work ajuda desde o começo, tanto na criação quanto na identidade visual.'],
       ['A identidade já sai aplicada no site e nas redes?', 'A identidade do site e a identidade para redes sociais fazem parte do serviço.'],
       ['Como começo?', 'Mande uma mensagem pelo WhatsApp contando sobre o seu negócio ou a sua ideia.'],
     ],
@@ -151,12 +151,12 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
     slug: 'marketing-digital',
     name: 'Marketing digital',
     image: ['services/marketing', 1600, 1000],
-    title: 'Marketing digital para empresas | Prospect',
+    title: 'Marketing digital para empresas | Prospect Work',
     description: 'Marketing digital no Instagram, no TikTok ou em qualquer canal em que o seu negócio queira aparecer, com a mesma identidade visual em todos eles.',
     h1: 'Marketing digital para empresas',
-    lead: 'A Prospect faz marketing no Instagram, no TikTok ou em qualquer outro canal em que o seu negócio queira aparecer, com a mesma identidade em todos eles.',
+    lead: 'A Prospect Work faz marketing no Instagram, no TikTok ou em qualquer outro canal em que o seu negócio queira aparecer, com a mesma identidade em todos eles.',
     card: 'Instagram, TikTok e outros canais, com a mesma identidade em todos.',
-    message: 'Olá, Prospect! Quero conversar sobre marketing para a minha empresa.',
+    message: 'Olá, Prospect Work! Quero conversar sobre marketing para a minha empresa.',
     body: () => `
       <h2>Onde trabalhamos</h2>
       <ul class="list">
@@ -166,10 +166,10 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
       </ul>
 
       <h2>Uma marca só em todos os canais</h2>
-      <p>Cada rede tem o seu formato, mas a marca precisa ser reconhecida em todas. O marketing da Prospect usa a mesma <a href="/servicos/identidade-visual">identidade visual</a> do site e dos <a href="/servicos/anuncios">anúncios</a>, para que quem encontra a empresa em um lugar a reconheça no outro.</p>`,
+      <p>Cada rede tem o seu formato, mas a marca precisa ser reconhecida em todas. O marketing da Prospect Work usa a mesma <a href="/servicos/identidade-visual">identidade visual</a> do site e dos <a href="/servicos/anuncios">anúncios</a>, para que quem encontra a empresa em um lugar a reconheça no outro.</p>`,
     faq: [
       ['Em quais redes vocês trabalham?', 'Instagram, TikTok e outros canais em que o seu negócio queira aparecer. Conte onde está o seu público.'],
-      ['Preciso ter identidade visual antes?', 'Não. Se a marca ainda não tiver uma, a Prospect cria a identidade visual junto.'],
+      ['Preciso ter identidade visual antes?', 'Não. Se a marca ainda não tiver uma, a Prospect Work cria a identidade visual junto.'],
       ['Como começo?', 'Mande uma mensagem pelo WhatsApp contando sobre o seu negócio e as redes que você usa hoje.'],
     ],
   },
@@ -177,12 +177,12 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
     slug: 'anuncios',
     name: 'Anúncios',
     image: ['services/ads', 1600, 1000],
-    title: 'Anúncios online para empresas | Prospect',
-    description: 'A Prospect roda anúncios para promover a sua empresa, com a mesma identidade visual do site e das redes sociais. Fale pelo WhatsApp e conte o seu objetivo.',
+    title: 'Anúncios online para empresas | Prospect Work',
+    description: 'A Prospect Work roda anúncios para promover a sua empresa, com a mesma identidade visual do site e das redes sociais. Fale pelo WhatsApp e conte o seu objetivo.',
     h1: 'Anúncios online para empresas',
-    lead: 'A Prospect roda anúncios para promover a sua empresa, com a mesma identidade visual do site e das redes.',
+    lead: 'A Prospect Work roda anúncios para promover a sua empresa, com a mesma identidade visual do site e das redes.',
     card: 'Anúncios para promover a sua empresa, com a identidade do site e das redes.',
-    message: 'Olá, Prospect! Quero anunciar a minha empresa.',
+    message: 'Olá, Prospect Work! Quero anunciar a minha empresa.',
     body: () => `
       <h2>O que entregamos</h2>
       <ul class="list">
@@ -193,7 +193,7 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
       <h2>O anúncio é só o começo do caminho</h2>
       <p>Quem clica em um anúncio precisa chegar a algum lugar. Por isso os anúncios conversam com o resto da marca: a mesma <a href="/servicos/identidade-visual">identidade visual</a>, e um destino preparado para receber a visita, seja um <a href="/servicos/criacao-de-sites">site</a> ou uma <a href="/servicos/landing-pages">landing page</a>.</p>`,
     faq: [
-      ['Preciso ter um site para anunciar?', 'O anúncio precisa levar a algum lugar. Se ainda não houver site ou landing page, a Prospect pode criar.'],
+      ['Preciso ter um site para anunciar?', 'O anúncio precisa levar a algum lugar. Se ainda não houver site ou landing page, a Prospect Work pode criar.'],
       ['Os anúncios seguem a identidade da marca?', 'Sim. Os anúncios usam a mesma identidade visual do site e das redes sociais.'],
       ['Como começo?', 'Mande uma mensagem pelo WhatsApp contando o que você quer promover.'],
     ],
@@ -201,8 +201,8 @@ ${niches().map((n) => `        <li><a href="/servicos/${n.slug}">${n.name}</a></
 ]
 
 // ---------------------------------------------------------------- niches (the eight showcase concepts)
-const NOT_CLIENT = (logo) => [`${logo} é um cliente da Prospect?`, `Não. ${logo} é uma marca fictícia, criada pela Prospect como conceito demonstrativo para mostrar o que pode construir.`]
-const ANYWHERE = (who) => [`Vocês atendem ${who} de outras cidades?`, 'Sim. A Prospect fica em Valparaíso de Goiás e atende o Brasil todo. A conversa começa pelo WhatsApp.']
+const NOT_CLIENT = (logo) => [`${logo} é um cliente da Prospect Work?`, `Não. ${logo} é uma marca fictícia, criada pela Prospect Work como conceito demonstrativo para mostrar o que pode construir.`]
+const ANYWHERE = (who) => [`Vocês atendem ${who} de outras cidades?`, 'Sim. A Prospect Work fica em Valparaíso de Goiás e atende o Brasil todo. A conversa começa pelo WhatsApp.']
 
 function niches() {
   return [
@@ -210,12 +210,12 @@ function niches() {
       slug: 'site-para-construtora',
       name: 'Site para construtora e arquitetura',
       image: ['showcase/arch-1', 1600, 1069],
-      title: 'Site para construtora e arquitetura | Prospect',
-      description: 'Site para construtora e escritório de arquitetura, com portfólio de obras, projetos em destaque e pedido de orçamento. Veja o conceito MONOLITO, da Prospect.',
+      title: 'Site para construtora e arquitetura | Prospect Work',
+      description: 'Site para construtora e escritório de arquitetura, com portfólio de obras, projetos em destaque e pedido de orçamento. Veja o conceito MONOLITO, da Prospect Work.',
       h1: 'Site para construtora e escritório de arquitetura',
       lead: 'Em construção e arquitetura, o trabalho entregue é o que convence. Um bom site coloca as obras e os projetos no centro e deixa claro como pedir um orçamento.',
       card: 'Portfólio de obras e projetos, com pedido de orçamento.',
-      message: 'Olá, Prospect! Quero um site para a minha construtora.',
+      message: 'Olá, Prospect Work! Quero um site para a minha construtora.',
       needs: [
         ['Portfólio de obras e projetos', 'com fotos grandes, porque quem contrata quer ver o que já foi feito.'],
         ['Uma página para cada projeto', 'com o tipo de obra, a localização e o que foi entregue.'],
@@ -229,12 +229,12 @@ function niches() {
       slug: 'site-para-imobiliaria',
       name: 'Site para imobiliária',
       image: ['showcase/estate-1', 1600, 1067],
-      title: 'Site para imobiliária e corretores | Prospect',
-      description: 'Site para imobiliária e corretores de imóveis: busca de imóveis, página de cada imóvel e contato direto pelo WhatsApp. Veja o conceito Altavista, da Prospect.',
+      title: 'Site para imobiliária e corretores | Prospect Work',
+      description: 'Site para imobiliária e corretores de imóveis: busca de imóveis, página de cada imóvel e contato direto pelo WhatsApp. Veja o conceito Altavista, da Prospect Work.',
       h1: 'Site para imobiliária e corretores de imóveis',
       lead: 'Quem procura imóvel quer filtrar rápido, ver boas fotos e falar com alguém sem esperar. O site da imobiliária precisa facilitar esses três passos.',
       card: 'Busca de imóveis, página de cada imóvel e contato direto.',
-      message: 'Olá, Prospect! Quero um site para a minha imobiliária.',
+      message: 'Olá, Prospect Work! Quero um site para a minha imobiliária.',
       needs: [
         ['Busca de imóveis', 'por tipo, região e faixa de valor.'],
         ['Uma página para cada imóvel', 'com fotos, características e localização.'],
@@ -243,18 +243,18 @@ function niches() {
       ],
       concept: ['Altavista', 'uma imobiliária', 'Viva o extraordinário.', 'Buscar imóveis', 'A busca aparece logo no início, porque é o que o visitante veio fazer.'],
       extra: '<p>Se a imobiliária precisa de um cadastro próprio para gerenciar os imóveis, isso entra em <a href="/servicos/sistemas-sob-medida">sistemas sob medida</a>.</p>',
-      faq: [['O site pode ter a busca de imóveis?', 'Sim, a busca é parte central de um site de imobiliária. Na conversa inicial a Prospect entende como vocês organizam os imóveis hoje.'], ANYWHERE('imobiliárias'), NOT_CLIENT('Altavista')],
+      faq: [['O site pode ter a busca de imóveis?', 'Sim, a busca é parte central de um site de imobiliária. Na conversa inicial a Prospect Work entende como vocês organizam os imóveis hoje.'], ANYWHERE('imobiliárias'), NOT_CLIENT('Altavista')],
     },
     {
       slug: 'site-para-barbearia',
       name: 'Site para barbearia',
       image: ['showcase/barber-1', 1600, 1067],
-      title: 'Site para barbearia | Prospect',
-      description: 'Site para barbearia com botão de agendar sempre à vista, serviços, fotos do espaço, endereço e horário. Veja o conceito OFÍCIO, criado pela Prospect.',
+      title: 'Site para barbearia | Prospect Work',
+      description: 'Site para barbearia com botão de agendar sempre à vista, serviços, fotos do espaço, endereço e horário. Veja o conceito OFÍCIO, criado pela Prospect Work.',
       h1: 'Site para barbearia',
       lead: 'Na barbearia, o site tem um trabalho principal: fazer a pessoa marcar o horário. Todo o resto, das fotos aos serviços, existe para chegar nesse botão.',
       card: 'Agendamento à vista, serviços, fotos e endereço.',
-      message: 'Olá, Prospect! Quero um site para a minha barbearia.',
+      message: 'Olá, Prospect Work! Quero um site para a minha barbearia.',
       needs: [
         ['Botão de agendar à vista', 'em qualquer tela, levando ao WhatsApp ou à agenda online da barbearia.'],
         ['Serviços', 'apresentados com clareza.'],
@@ -263,18 +263,18 @@ function niches() {
         ['Link para o Instagram', ', onde a barbearia mostra o dia a dia.'],
       ],
       concept: ['OFÍCIO', 'uma barbearia', 'Mais que um corte.', 'Agendar horário', 'O agendamento é o botão principal, do primeiro ao último momento da página.'],
-      faq: [['O site pode ter a mesma identidade do Instagram da barbearia?', 'Sim. A Prospect cuida da identidade visual do site e das redes sociais.'], ANYWHERE('barbearias'), NOT_CLIENT('OFÍCIO')],
+      faq: [['O site pode ter a mesma identidade do Instagram da barbearia?', 'Sim. A Prospect Work cuida da identidade visual do site e das redes sociais.'], ANYWHERE('barbearias'), NOT_CLIENT('OFÍCIO')],
     },
     {
       slug: 'site-para-restaurante',
       name: 'Site para restaurante',
       image: ['showcase/food-1', 1600, 1065],
-      title: 'Site para restaurante | Prospect',
-      description: 'Site para restaurante com cardápio fácil de ler no celular, reservas, fotos dos pratos, endereço e horário. Veja o conceito Éter, criado pela Prospect.',
+      title: 'Site para restaurante | Prospect Work',
+      description: 'Site para restaurante com cardápio fácil de ler no celular, reservas, fotos dos pratos, endereço e horário. Veja o conceito Éter, criado pela Prospect Work.',
       h1: 'Site para restaurante',
       lead: 'Antes de sair de casa, as pessoas olham o cardápio, as fotos e o horário. O site do restaurante precisa responder isso em poucos segundos, no celular.',
       card: 'Cardápio no celular, reservas, fotos e endereço.',
-      message: 'Olá, Prospect! Quero um site para o meu restaurante.',
+      message: 'Olá, Prospect Work! Quero um site para o meu restaurante.',
       needs: [
         ['Cardápio fácil de ler no celular', ', sem arquivo para baixar.'],
         ['Reserva de mesa', 'ou o caminho para o delivery, se houver.'],
@@ -288,12 +288,12 @@ function niches() {
       slug: 'site-para-clinica-de-estetica',
       name: 'Site para clínica de estética',
       image: ['showcase/clinic-1', 1600, 1067],
-      title: 'Site para clínica de estética | Prospect',
-      description: 'Site para clínica de estética com procedimentos explicados, profissionais, ambiente e agendamento de avaliação. Veja o conceito luma, criado pela Prospect.',
+      title: 'Site para clínica de estética | Prospect Work',
+      description: 'Site para clínica de estética com procedimentos explicados, profissionais, ambiente e agendamento de avaliação. Veja o conceito luma, criado pela Prospect Work.',
       h1: 'Site para clínica de estética',
       lead: 'Quem procura uma clínica quer entender o procedimento e confiar em quem vai fazer. O site precisa transmitir cuidado antes mesmo da primeira consulta.',
       card: 'Procedimentos, profissionais e agendamento de avaliação.',
-      message: 'Olá, Prospect! Quero um site para a minha clínica de estética.',
+      message: 'Olá, Prospect Work! Quero um site para a minha clínica de estética.',
       needs: [
         ['Procedimentos explicados com clareza', ', em linguagem simples.'],
         ['Os profissionais', 'e a formação de cada um.'],
@@ -308,12 +308,12 @@ function niches() {
       slug: 'site-para-academia',
       name: 'Site para academia',
       image: ['showcase/fitness-2', 1600, 1067],
-      title: 'Site para academia e estúdio fitness | Prospect',
-      description: 'Site para academia e estúdio fitness com modalidades, horários, planos, estrutura e aula experimental. Veja o conceito FORJA, criado pela Prospect.',
+      title: 'Site para academia e estúdio fitness | Prospect Work',
+      description: 'Site para academia e estúdio fitness com modalidades, horários, planos, estrutura e aula experimental. Veja o conceito FORJA, criado pela Prospect Work.',
       h1: 'Site para academia e estúdio fitness',
       lead: 'Para quem ainda não treina na sua academia, a aula experimental é a porta de entrada. O site precisa mostrar a estrutura, os horários e abrir essa porta.',
       card: 'Modalidades, horários, planos e aula experimental.',
-      message: 'Olá, Prospect! Quero um site para a minha academia.',
+      message: 'Olá, Prospect Work! Quero um site para a minha academia.',
       needs: [
         ['Modalidades e horários das aulas', 'fáceis de consultar.'],
         ['Planos', 'apresentados com clareza.'],
@@ -328,12 +328,12 @@ function niches() {
       slug: 'site-para-concessionaria',
       name: 'Site para concessionária e loja de veículos',
       image: ['showcase/auto-1', 1600, 714],
-      title: 'Site para concessionária e loja de carros | Prospect',
-      description: 'Site para concessionária e loja de veículos com estoque, ficha de cada veículo, test drive e contato direto. Veja o conceito VÉRTICE, da Prospect.',
+      title: 'Site para concessionária e loja de carros | Prospect Work',
+      description: 'Site para concessionária e loja de veículos com estoque, ficha de cada veículo, test drive e contato direto. Veja o conceito VÉRTICE, da Prospect Work.',
       h1: 'Site para concessionária e loja de veículos',
       lead: 'Quem compra um carro pesquisa muito antes de ir à loja. O site precisa mostrar o estoque com detalhes e levar a pessoa a agendar uma visita ou um test drive.',
       card: 'Estoque, ficha de cada veículo e test drive.',
-      message: 'Olá, Prospect! Quero um site para a minha loja de veículos.',
+      message: 'Olá, Prospect Work! Quero um site para a minha loja de veículos.',
       needs: [
         ['Estoque de veículos', 'com fotos e filtros.'],
         ['Ficha de cada veículo', 'com as informações que o comprador compara.'],
@@ -342,18 +342,18 @@ function niches() {
       ],
       concept: ['VÉRTICE', 'uma marca automotiva', 'Performance em cada detalhe.', 'Agendar test drive', 'O test drive é a chamada principal, o passo que leva o comprador da tela para a loja.'],
       extra: '<p>Se a loja precisa de um sistema para cadastrar e atualizar o estoque, isso entra em <a href="/servicos/sistemas-sob-medida">sistemas sob medida</a>.</p>',
-      faq: [['O site pode mostrar o estoque de veículos?', 'Sim. Na conversa inicial a Prospect entende como vocês controlam o estoque hoje e define a melhor forma de mostrar no site.'], ANYWHERE('lojas de veículos'), NOT_CLIENT('VÉRTICE')],
+      faq: [['O site pode mostrar o estoque de veículos?', 'Sim. Na conversa inicial a Prospect Work entende como vocês controlam o estoque hoje e define a melhor forma de mostrar no site.'], ANYWHERE('lojas de veículos'), NOT_CLIENT('VÉRTICE')],
     },
     {
       slug: 'site-para-loja-de-roupas',
       name: 'Site para loja de roupas e moda',
       image: ['showcase/fashion-2', 1600, 1067],
-      title: 'Site para loja de roupas e marcas de moda | Prospect',
-      description: 'Site para loja de roupas e marcas de moda com coleções, lookbook e ligação com o Instagram e o TikTok. Veja o conceito SOMBRA, criado pela Prospect.',
+      title: 'Site para loja de roupas e marcas de moda | Prospect Work',
+      description: 'Site para loja de roupas e marcas de moda com coleções, lookbook e ligação com o Instagram e o TikTok. Veja o conceito SOMBRA, criado pela Prospect Work.',
       h1: 'Site para loja de roupas e marcas de moda',
       lead: 'Em moda, a imagem vende. O site da marca precisa ter a mesma força visual das redes sociais e mostrar a coleção do jeito que ela merece.',
       card: 'Coleções, lookbook e a mesma identidade das redes.',
-      message: 'Olá, Prospect! Quero um site para a minha marca de roupas.',
+      message: 'Olá, Prospect Work! Quero um site para a minha marca de roupas.',
       needs: [
         ['Coleções', 'com fotos que mostram o caimento e os detalhes.'],
         ['Lookbook', 'para contar o conceito de cada coleção.'],
@@ -362,7 +362,7 @@ function niches() {
       ],
       concept: ['SOMBRA', 'uma marca de moda', 'Estilo que transcende.', 'Ver coleção', 'A coleção é a chamada principal, porque em moda é a peça que faz a venda.'],
       extra: '<p>Se você quer vender direto pelo site, conte na conversa inicial: isso muda o projeto.</p>',
-      faq: [['O site pode ter a mesma identidade das redes sociais?', 'Sim. A Prospect cuida da identidade visual do site, do Instagram e do TikTok.'], ANYWHERE('marcas de moda'), NOT_CLIENT('SOMBRA')],
+      faq: [['O site pode ter a mesma identidade das redes sociais?', 'Sim. A Prospect Work cuida da identidade visual do site, do Instagram e do TikTok.'], ANYWHERE('marcas de moda'), NOT_CLIENT('SOMBRA')],
     },
   ]
 }
@@ -386,7 +386,7 @@ const head = ({ title, description, path, ld }) => `<!doctype html>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--abs--><link rel="canonical" href="%SITE_URL%${path}" /><meta property="og:url" content="%SITE_URL%${path}" /><!--/abs-->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Prospect" />
+    <meta property="og:site_name" content="Prospect Work" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
@@ -401,8 +401,8 @@ ${JSON.stringify(ld, null, 2).replace(/^/gm, '      ')}
     <a class="skip-link" href="#main">Pular para o conteúdo</a>
     <div id="nav-root"></div>
     <header class="bar static-chrome">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect</a>
-      <a class="btn btn--solid" href="${wa('Olá, Prospect! Quero iniciar um projeto.')}" rel="noopener noreferrer">Iniciar um projeto</a>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Prospect Work</a>
+      <a class="btn btn--solid" href="${wa('Olá, Prospect Work! Quero iniciar um projeto.')}" rel="noopener noreferrer">Iniciar um projeto</a>
     </header>
 `
 
@@ -414,14 +414,14 @@ const foot = `
 ${services.map((s) => `        <a href="/servicos/${s.slug}">${s.name}</a>`).join('\n')}
         <a href="/servicos#segmentos">Sites por segmento</a>
       </nav>
-      <nav aria-label="Prospect">
+      <nav aria-label="Prospect Work">
         <a href="/">Início</a>
         <a href="https://wa.me/${WA}" rel="noopener noreferrer">WhatsApp +55 61 99566-2684</a>
         <a href="${IG}" rel="noopener noreferrer">Instagram @prospect.work</a>
         <a href="/servicos/${LOCAL.slug}">Valparaíso de Goiás</a>
         <a href="/privacidade">Privacidade</a>
       </nav>
-      <p>© 2026 Prospect. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
+      <p>© 2026 Prospect Work. Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil.</p>
     </footer>
     <script type="module" src="/src/subpage.tsx"></script>
   </body>
@@ -550,11 +550,11 @@ ${n.needs.map(([b, rest]) => `        <li><strong>${b}</strong>${/^[,:]/.test(re
       </ul>
 ${n.extra ? `      ${n.extra}\n` : ''}
       <h2>O conceito ${logo}</h2>
-      <p>Para mostrar como seria o site de ${kind}, a Prospect criou o conceito <strong>${logo}</strong>. A página abre com a frase “${headline}” e o botão principal é “${button}”. ${why}</p>
+      <p>Para mostrar como seria o site de ${kind}, a Prospect Work criou o conceito <strong>${logo}</strong>. A página abre com a frase “${headline}” e o botão principal é “${button}”. ${why}</p>
       <p class="note">${logo} é uma marca fictícia. É um conceito demonstrativo, não um cliente.</p>
 
       <h2>Feito com a sua identidade</h2>
-      <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>`
+      <p>O site sai com a <a href="/servicos/identidade-visual">identidade visual</a> da sua marca, a mesma das redes sociais. Se a marca ainda não tem uma, a Prospect Work cria junto. Para trazer mais visitas, o site pode ser o destino de <a href="/servicos/anuncios">anúncios</a> e do seu <a href="/servicos/marketing-digital">marketing digital</a>.</p>`
   write(
     n.slug,
     head({ title: n.title, description: n.description, path, ld }) +
@@ -574,12 +574,12 @@ ${n.extra ? `      ${n.extra}\n` : ''}
 // ---------------------------------------------------------------- local page
 {
   const path = `/servicos/${LOCAL.slug}`
-  const title = 'Agência de marketing em Valparaíso de Goiás | Prospect'
+  const title = 'Agência de marketing em Valparaíso de Goiás | Prospect Work'
   const description = 'Agência de marketing e sites em Valparaíso de Goiás: sites, identidade visual, marketing digital e anúncios. Atendemos o Entorno do DF e todo o Brasil.'
   const faq = [
-    ['A Prospect fica em Valparaíso de Goiás?', 'Sim. A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal.'],
-    ['Vocês atendem Brasília e outras cidades?', 'Sim. A Prospect atende o Brasil todo. A conversa começa pelo WhatsApp, de onde você estiver.'],
-    ['Quero abrir um negócio e não sei por onde começar. Vocês ajudam?', 'Sim. A Prospect ajuda desde o começo, tanto na criação quanto na identidade visual.'],
+    ['A Prospect Work fica em Valparaíso de Goiás?', 'Sim. A Prospect Work é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal.'],
+    ['Vocês atendem Brasília e outras cidades?', 'Sim. A Prospect Work atende o Brasil todo. A conversa começa pelo WhatsApp, de onde você estiver.'],
+    ['Quero abrir um negócio e não sei por onde começar. Vocês ajudam?', 'Sim. A Prospect Work ajuda desde o começo, tanto na criação quanto na identidade visual.'],
   ]
   const ld = {
     '@context': 'https://schema.org',
@@ -598,20 +598,20 @@ ${n.extra ? `      ${n.extra}\n` : ''}
       faqLd(faq),
     ],
   }
-  const message = 'Olá, Prospect! Sou de Valparaíso de Goiás e quero iniciar um projeto.'
+  const message = 'Olá, Prospect Work! Sou de Valparaíso de Goiás e quero iniciar um projeto.'
   const body = `
       <h2>Da cidade para o Brasil todo</h2>
-      <p>Estar em Valparaíso de Goiás coloca a Prospect perto de quem empreende no Entorno e em Brasília. Mas o trabalho não depende de distância: a conversa começa pelo WhatsApp, e atendemos empresas de qualquer cidade do país.</p>
+      <p>Estar em Valparaíso de Goiás coloca a Prospect Work perto de quem empreende no Entorno e em Brasília. Mas o trabalho não depende de distância: a conversa começa pelo WhatsApp, e atendemos empresas de qualquer cidade do país.</p>
 
       <h2>Para quem está começando</h2>
-      <p>Muita gente chega sem saber por onde começar. Tudo bem: a primeira etapa do trabalho é justamente entender o seu negócio. Depois a Prospect indica o primeiro passo, que pode ser a <a href="/servicos/identidade-visual">identidade visual</a>, um <a href="/servicos/criacao-de-sites">site</a> ou o <a href="/servicos/marketing-digital">marketing nas redes</a>.</p>`
+      <p>Muita gente chega sem saber por onde começar. Tudo bem: a primeira etapa do trabalho é justamente entender o seu negócio. Depois a Prospect Work indica o primeiro passo, que pode ser a <a href="/servicos/identidade-visual">identidade visual</a>, um <a href="/servicos/criacao-de-sites">site</a> ou o <a href="/servicos/marketing-digital">marketing nas redes</a>.</p>`
   write(
     LOCAL.slug,
     head({ title, description, path, ld }) +
       hero({
         crumbsList: [['Início', '/'], ['Serviços', '/servicos'], ['Valparaíso de Goiás']],
         h1: 'Agência de marketing e sites em Valparaíso de Goiás',
-        lead: 'A Prospect é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal. Criamos sites, identidade visual, marketing e anúncios para empresas da cidade e de todo o Brasil.',
+        lead: 'A Prospect Work é um estúdio digital de Valparaíso de Goiás, no Entorno do Distrito Federal. Criamos sites, identidade visual, marketing e anúncios para empresas da cidade e de todo o Brasil.',
         message,
       }) +
       links('O que fazemos', services, 'saiba-mais') +
@@ -629,8 +629,8 @@ ${n.extra ? `      ${n.extra}\n` : ''}
 // ---------------------------------------------------------------- hub
 {
   const path = '/servicos'
-  const title = 'Serviços de sites, identidade visual e marketing | Prospect'
-  const description = 'Serviços da Prospect: criação de sites, landing pages, sistemas sob medida, identidade visual, marketing digital e anúncios para empresas de todo o Brasil.'
+  const title = 'Serviços de sites, identidade e marketing | Prospect Work'
+  const description = 'Serviços da Prospect Work: criação de sites, landing pages, sistemas sob medida, identidade visual, marketing digital e anúncios para empresas de todo o Brasil.'
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -650,14 +650,14 @@ ${n.extra ? `      ${n.extra}\n` : ''}
     head({ title, description, path, ld }) +
       hero({
         crumbsList: [['Início', '/'], ['Serviços']],
-        h1: 'Serviços da Prospect',
-        lead: `Do site aos anúncios, um mesmo método: entender o negócio antes de desenhar a primeira tela. A Prospect é um estúdio digital independente de <a href="/servicos/${LOCAL.slug}">Valparaíso de Goiás</a> e atende todo o Brasil.`,
-        message: 'Olá, Prospect! Quero iniciar um projeto.',
+        h1: 'Serviços da Prospect Work',
+        lead: `Do site aos anúncios, um mesmo método: entender o negócio antes de desenhar a primeira tela. A Prospect Work é um estúdio digital independente de <a href="/servicos/${LOCAL.slug}">Valparaíso de Goiás</a> e atende todo o Brasil.`,
+        message: 'Olá, Prospect Work! Quero iniciar um projeto.',
       }) +
       links('O que fazemos', services, 'saiba-mais') +
       links('Sites por segmento', NICHES, 'segmentos') +
       steps() +
-      cta('Olá, Prospect! Quero iniciar um projeto.', 'Não sabe por onde começar? A gente ajuda.') +
+      cta('Olá, Prospect Work! Quero iniciar um projeto.', 'Não sabe por onde começar? A gente ajuda.') +
       '    </main>\n' +
       foot,
   )

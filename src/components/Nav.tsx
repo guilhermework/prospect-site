@@ -7,29 +7,43 @@ import { reducedMotion } from '../core/env'
 import { isSubpage } from '../core/page'
 import { anchor, lockScroll, scrollToSection } from '../core/scroll'
 import { site, useI18n, type Lang } from '../i18n'
+import { Star } from 'lucide-react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { track } from '../core/track'
 import { Roll } from './Roll'
 import { WaLink } from './WhatsApp'
 
 /** Menu order = page order, with the work first. */
 export const SECTIONS = ['work', 'about', 'services', 'contact'] as const
 
+/* the PT / EN switch is a single-choice toggle group; the site classes (.lang) keep its look */
+const LANG_RESET = 'h-auto sm:h-auto border-0 px-0 hover:bg-transparent data-pressed:bg-transparent focus-visible:ring-0'
+
 export function LangToggle({ className = '' }: { className?: string }) {
   const { lang, setLang, t } = useI18n()
   return (
-    <div className={`lang ${className}`} role="group" aria-label={t.nav.lang}>
+    <ToggleGroup
+      className={`lang ${className}`}
+      aria-label={t.nav.lang}
+      value={[lang]}
+      onValueChange={(v: string[]) => {
+        const next = v[0] as Lang | undefined
+        if (next) setLang(next)
+      }}
+    >
       {(['pt', 'en'] as Lang[]).map((l) => (
-        <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} lang={l === 'pt' ? 'pt-BR' : 'en'}>
+        <ToggleGroupItem key={l} value={l} className={LANG_RESET} lang={l === 'pt' ? 'pt-BR' : 'en'}>
           {l.toUpperCase()}
-        </button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }
 
-/** E-mail and social profiles, only when the business has provided them. */
+/** E-mail, social profiles and the Google review link, only when the business has provided them. */
 export function ContactLinks() {
-  const { t } = useI18n()
-  const { email, social } = CONTENT
+  const { t, lang } = useI18n()
+  const { email, social, googleReview } = CONTENT
   return (
     <>
       {email && (
@@ -43,6 +57,13 @@ export function ContactLinks() {
           <span className="sr-only"> ({t.external})</span>
         </a>
       ))}
+      {googleReview && (
+        <a className="contact-link review-link" href={googleReview} target="_blank" rel="noopener noreferrer" onClick={() => track('google_review_click', { lang })}>
+          <Star className="review-star" aria-hidden="true" />
+          {t.footer.review}
+          <span className="sr-only"> ({t.external})</span>
+        </a>
+      )}
       {SHOW_PENDING && !email && (
         <span className="pending">
           [{t.pending.tag}] {t.pending.email}

@@ -6,13 +6,13 @@ export type Lang = 'pt' | 'en'
 
 const pt = {
   meta: {
-    title: 'Prospect — Estúdio digital de sites e identidade visual',
-    description: 'Não sabe por onde começar? A Prospect ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios.',
+    title: 'Prospect Work — Estúdio digital de sites e identidade visual',
+    description: 'Não sabe por onde começar? A Prospect Work ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios.',
     skip: 'Pular para o conteúdo',
   },
-  nav: { work: 'Trabalho', services: 'Serviços', about: 'Sobre', contact: 'Contato', menu: 'Menu', close: 'Fechar', home: 'Prospect, voltar ao início', lang: 'Idioma', main: 'Principal' },
-  loader: { loading: 'Carregando o universo Prospect' },
-  wa: { opens: 'abre o WhatsApp em nova aba', message: 'Olá, Prospect! Quero iniciar um projeto.' },
+  nav: { work: 'Trabalho', services: 'Serviços', about: 'Sobre', contact: 'Contato', menu: 'Menu', close: 'Fechar', home: 'Prospect Work, voltar ao início', lang: 'Idioma', main: 'Principal' },
+  loader: { loading: 'Carregando o universo Prospect Work' },
+  wa: { opens: 'abre o WhatsApp em nova aba', message: 'Olá, Prospect Work! Quero iniciar um projeto.' },
   pending: { tag: 'PENDENTE', email: 'E-mail de contato', social: 'Redes sociais', team: 'Equipe: nomes e funções', timeline: 'Prazos típicos', price: 'Faixa de preço', deliverables: 'Entregáveis deste serviço' },
   hero: {
     label: 'ESTÚDIO DIGITAL INDEPENDENTE — 2026',
@@ -25,7 +25,7 @@ const pt = {
   },
   showcase: {
     title: 'Oito mundos digitais',
-    intro: 'Oito negócios, oito linguagens visuais. Cada tela é um conceito de site desenhado pela Prospect para mostrar o que podemos construir.',
+    intro: 'Oito negócios, oito linguagens visuais. Cada tela é um conceito de site desenhado pela Prospect Work para mostrar o que podemos construir.',
     note: 'Conceitos demonstrativos com marcas fictícias. Não são clientes.',
     concept: 'Conceito demonstrativo',
     skip: 'Pular a vitrine',
@@ -34,8 +34,8 @@ const pt = {
     niches: ['Construção', 'Imobiliária', 'Barbearia', 'Restaurante', 'Estética', 'Fitness', 'Automotivo', 'Moda'],
   },
   about: {
-    title: 'Sobre a Prospect',
-    text: 'A Prospect é um estúdio digital independente. Ajudamos quem quer construir uma empresa e não sabe por onde começar, da criação à identidade visual. Também criamos sites, landing pages e sistemas, fazemos marketing e rodamos anúncios. Em cada etapa o cuidado é o mesmo: entender o negócio, dar forma à ideia e entregar algo que funciona de verdade.',
+    title: 'Sobre a Prospect Work',
+    text: 'A Prospect Work é um estúdio digital independente. Ajudamos quem quer construir uma empresa e não sabe por onde começar, da criação à identidade visual. Também criamos sites, landing pages e sistemas, fazemos marketing e rodamos anúncios. Em cada etapa o cuidado é o mesmo: entender o negócio, dar forma à ideia e entregar algo que funciona de verdade.',
     team: 'Equipe',
   },
   services: {
@@ -64,7 +64,7 @@ const pt = {
   faq: {
     title: 'Perguntas frequentes',
     items: [
-      { q: 'O que a Prospect faz?', a: 'Criamos sites, landing pages e sistemas sob medida, cuidamos da identidade visual de empresas, fazemos marketing no Instagram, no TikTok e em outros canais e rodamos anúncios.' },
+      { q: 'O que a Prospect Work faz?', a: 'Criamos sites, landing pages e sistemas sob medida, cuidamos da identidade visual de empresas, fazemos marketing no Instagram, no TikTok e em outros canais e rodamos anúncios.' },
       { q: 'Quero abrir um negócio e não sei por onde começar. Vocês ajudam?', a: 'Sim. A gente ajuda desde o começo, tanto na criação quanto na identidade visual. Conte a sua ideia pelo WhatsApp.' },
       { q: 'Como funciona um projeto?', a: 'Em quatro passos: Descoberta, Estratégia, Desenvolvimento e Lançamento. Começamos entendendo o negócio e terminamos com a entrega do projeto, preparado para crescer.' },
       { q: 'Os sites da vitrine são de clientes reais?', a: 'Não. São oito conceitos demonstrativos com marcas fictícias, criados para mostrar o que podemos construir.' },
@@ -95,7 +95,7 @@ const pt = {
     note: 'A mensagem sai do seu número. O site não recebe nem guarda o que você escreve.',
     privacy: 'Privacidade',
     subject: 'Nova ideia pelo site',
-    message: (idea: string, name: string) => `Olá, Prospect! Meu nome é ${name}. Minha ideia: ${idea}`,
+    message: (idea: string, name: string) => `Olá, Prospect Work! Meu nome é ${name}. Minha ideia: ${idea}`,
   },
   footer: {
     tagline: 'Estúdio digital independente em Valparaíso de Goiás, atendendo todo o Brasil. Sites, sistemas, identidade visual, marketing e anúncios.',
@@ -104,6 +104,7 @@ const pt = {
     top: 'Voltar ao topo',
     rights: 'Todos os direitos reservados.',
     privacy: 'Privacidade',
+    review: 'Avalie a gente no Google',
     services: 'Serviços',
     allServices: 'Todos os serviços',
     /** the plain-HTML pages in servicos/ (Portuguese only) */
@@ -118,6 +119,7 @@ const pt = {
       { label: 'Valparaíso de Goiás', href: '/servicos/agencia-de-marketing-valparaiso-de-goias' },
     ],
   },
+  natal: { banner: 'Segurança · Autenticidade · Visual · Performance' },
   cursor: { drag: 'Arraste', view: 'Ver', visit: 'Visitar' },
   external: 'abre em nova aba',
 }
@@ -126,13 +128,13 @@ type Dict = typeof pt
 
 const en: Dict = {
   meta: {
-    title: 'Prospect — Digital studio for websites and visual identity',
-    description: "Don't know where to start? Prospect helps get your business off the ground: visual identity, website, marketing and ads.",
+    title: 'Prospect Work — Digital studio for sites and visual identity',
+    description: "Don't know where to start? Prospect Work helps get your business off the ground: visual identity, website, marketing and ads.",
     skip: 'Skip to content',
   },
-  nav: { work: 'Work', services: 'Services', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close', home: 'Prospect, back to top', lang: 'Language', main: 'Main' },
-  loader: { loading: 'Loading the Prospect universe' },
-  wa: { opens: 'opens WhatsApp in a new tab', message: "Hi Prospect! I'd like to start a project." },
+  nav: { work: 'Work', services: 'Services', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close', home: 'Prospect Work, back to top', lang: 'Language', main: 'Main' },
+  loader: { loading: 'Loading the Prospect Work universe' },
+  wa: { opens: 'opens WhatsApp in a new tab', message: "Hi Prospect Work! I'd like to start a project." },
   pending: { tag: 'PENDING', email: 'Contact email', social: 'Social profiles', team: 'Team: names and roles', timeline: 'Typical timelines', price: 'Price range', deliverables: 'Deliverables for this service' },
   hero: {
     label: 'INDEPENDENT DIGITAL STUDIO — 2026',
@@ -145,7 +147,7 @@ const en: Dict = {
   },
   showcase: {
     title: 'Eight digital worlds',
-    intro: 'Eight businesses, eight visual languages. Each screen is a website concept designed by Prospect to show what we can build.',
+    intro: 'Eight businesses, eight visual languages. Each screen is a website concept designed by Prospect Work to show what we can build.',
     note: 'Demonstration concepts with fictional brands. Not clients.',
     concept: 'Demo concept',
     skip: 'Skip the showcase',
@@ -154,8 +156,8 @@ const en: Dict = {
     niches: ['Construction', 'Real estate', 'Barbershop', 'Restaurant', 'Aesthetics', 'Fitness', 'Automotive', 'Fashion'],
   },
   about: {
-    title: 'About Prospect',
-    text: "Prospect is an independent digital studio. We help people who want to build a company and don't know where to start, from creation to visual identity. We also build websites, landing pages and systems, do marketing and run ads. Every step gets the same care: understand the business, shape the idea, and deliver something that genuinely works.",
+    title: 'About Prospect Work',
+    text: "Prospect Work is an independent digital studio. We help people who want to build a company and don't know where to start, from creation to visual identity. We also build websites, landing pages and systems, do marketing and run ads. Every step gets the same care: understand the business, shape the idea, and deliver something that genuinely works.",
     team: 'Team',
   },
   services: {
@@ -184,7 +186,7 @@ const en: Dict = {
   faq: {
     title: 'Frequently asked questions',
     items: [
-      { q: 'What does Prospect do?', a: 'We build websites, landing pages and custom systems, take care of company visual identity, do marketing on Instagram, TikTok and other channels, and run ads.' },
+      { q: 'What does Prospect Work do?', a: 'We build websites, landing pages and custom systems, take care of company visual identity, do marketing on Instagram, TikTok and other channels, and run ads.' },
       { q: "I want to start a business and don't know where to begin. Can you help?", a: 'Yes. We help from the very beginning, with both creation and visual identity. Tell us your idea on WhatsApp.' },
       { q: 'How does a project work?', a: 'In four steps: Discovery, Strategy, Development and Launch. We start by understanding the business and finish by delivering a project that is ready to grow.' },
       { q: 'Are the showcase websites real clients?', a: 'No. They are eight demonstration concepts with fictional brands, made to show what we can build.' },
@@ -215,7 +217,7 @@ const en: Dict = {
     note: "The message leaves from your number. The site doesn't receive or store what you write.",
     privacy: 'Privacy',
     subject: 'New idea from the website',
-    message: (idea: string, name: string) => `Hi Prospect! This is ${name}. My idea: ${idea}`,
+    message: (idea: string, name: string) => `Hi Prospect Work! This is ${name}. My idea: ${idea}`,
   },
   footer: {
     tagline: 'Independent digital studio in Valparaíso de Goiás, Brazil, working with clients everywhere. Websites, systems, visual identity, marketing and ads.',
@@ -224,6 +226,7 @@ const en: Dict = {
     top: 'Back to top',
     rights: 'All rights reserved.',
     privacy: 'Privacy',
+    review: 'Review us on Google',
     services: 'Services (in Portuguese)',
     allServices: 'All services',
     servicePages: [
@@ -237,6 +240,7 @@ const en: Dict = {
       { label: 'Valparaíso de Goiás', href: '/servicos/agencia-de-marketing-valparaiso-de-goias' },
     ],
   },
+  natal: { banner: 'Security · Authenticity · Visual · Performance' },
   cursor: { drag: 'Drag', view: 'View', visit: 'Visit' },
   external: 'opens in a new tab',
 }

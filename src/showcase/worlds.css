@@ -589,7 +589,7 @@
 }
 
 /* ---------- 06 fitness ---------- */
-.w-fit {
+.w-fitness {
   background: #050505;
 }
 .wfi-img {
@@ -701,7 +701,7 @@
 }
 
 /* ---------- 07 automotive ---------- */
-.w-auto {
+.w-automotive {
   background: radial-gradient(ellipse at 50% 70%, #202020 0, #070707 55%, #000 100%);
 }
 .wau-logo {
@@ -710,7 +710,7 @@
   font-weight: 400;
   letter-spacing: 0.32em;
 }
-.w-auto .w-nav nav {
+.w-automotive .w-nav nav {
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -966,16 +966,16 @@
 }
 
 /* 06 fitness */
-.w-fit .wfi-img {
+.w-fitness .wfi-img {
   width: 780px;
 }
-.w-fit .wfi-title {
+.w-fitness .wfi-title {
   font-size: 176px;
   mix-blend-mode: normal;
 }
 
 /* 07 automotive */
-.w-auto .wau-car {
+.w-automotive .wau-car {
   height: 440px;
 }
 

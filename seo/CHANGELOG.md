@@ -3,6 +3,25 @@
 Cada mudança com data. Quando uma posição ou um clique mudar no Search Console, o registro
 ajuda a saber o que foi feito antes.
 
+## 06/12/2026
+
+- Publicado: a troca de nome para “Prospect Work” (entrada de 05/12), o logotipo com “WORK”
+  menor ao lado de “PROSPECT” e o tema de Natal (liga e desliga em `src/natal.ts`).
+- Link “Avalie a gente no Google” no rodapé e no menu, para a ficha
+  (`https://g.page/r/CT6FwYxmsMLsEBM/review`). O texto não pede nota: o Google proíbe pedir
+  uma nota específica. Cliques medidos como `google_review_click`.
+- Antes da publicação, a auditoria no ar acusava 19 títulos sem “Prospect Work” (era a versão
+  antiga, com “Prospect”).
+
+## 05/12/2026
+
+- Nome da marca trocado para “Prospect Work” em todo o site: títulos, descrições, dados estruturados (`Organization` e `WebSite`), Open Graph, textos, mensagens do WhatsApp e rodapés. Páginas de `servicos/` regeneradas com `npm run seo:paginas`.
+- Títulos com “Prospect Work” em até 60 caracteres. O título em inglês ficou “Prospect Work — Digital studio for sites and visual identity”.
+- `seo/audit.mjs` passou a conferir “Prospect Work” no título.
+- Pendente: o logotipo (`src/brand/logoPaths.ts`) ainda desenha “PROSPECT”. Ele é traçado da marca oficial e não deve ser refeito à mão. Precisa do arquivo da marca “Prospect Work”. Até lá, o texto diz “Prospect Work” e a imagem diz “PROSPECT”.
+- Pendente no Google Business Profile: nome, categoria principal, horário, fotos e descrição (ver `seo/ESTRATEGIA-GBP-TOP1.md`).
+- `npm run build` passou. Nada commitado.
+
 ## 03/12/2026
 
 - Título da home reduzido de 78 para 55 caracteres, com a marca na frente. `/en` de 79 para 58.
@@ -47,3 +66,9 @@ ajuda a saber o que foi feito antes.
   serviço. Auditoria no ar: 0 erros, 19 páginas. Sitemap reenviado: processado com 19 páginas.
 - Indexação pedida para a página de Valparaíso de Goiás. As 8 páginas de segmento ficaram para
   outro dia: o Search Console avisou que a cota diária de pedidos acabou. O sitemap já as inclui.
+
+## 04/12/2026
+
+- Tentativa automática de pedir indexação das 8 páginas `/servicos/site-para-...`: não feita, o
+  navegador do app estava sem login na conta Google (abriu a página "about" do Search Console).
+  Nenhuma página teve indexação pedida; as 8 continuam pendentes.

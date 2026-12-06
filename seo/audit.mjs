@@ -54,7 +54,7 @@ function checkPage(url, html) {
 
   const title = titleOf(html)
   if (!title) add('erro', area, 'sem <title>')
-  else if (!title.includes('Prospect')) add('erro', area, `título sem a marca "Prospect": "${title}"`)
+  else if (!title.includes('Prospect Work')) add('erro', area, `título sem a marca "Prospect Work": "${title}"`)
   else if (title.length > 60) add('aviso', area, `título com ${title.length} caracteres (o Google corta acima de ~60): "${title}"`)
   else if (title.length < 30) add('aviso', area, `título curto (${title.length} caracteres): "${title}"`)
   else add('ok', area, `título com ${title.length} caracteres`)

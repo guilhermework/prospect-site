@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { track } from '../core/track'
 import { useI18n, waUrl } from '../i18n'
 import { Roll } from './Roll'
@@ -20,22 +22,32 @@ type Props = {
   magnetic?: number
 }
 
+/* The coss Button brings its own size, weight, border and focus ring. These put the site's look
+   back; the site classes (.btn, .btn--solid, .text-link) set the rest, unlayered. */
+const LINK_RESET =
+  "h-auto sm:h-auto border-0 px-0 font-normal text-sm whitespace-normal hover:bg-transparent focus-visible:ring-0 [&_svg]:mx-0 [&_svg:not([class*='opacity-'])]:opacity-100"
+
 /** Every link that opens WhatsApp: same icon, same message, same measurement. */
 export function WaLink({ placement, label, className = 'btn btn--solid', magnetic }: Props) {
   const { t, lang } = useI18n()
   return (
-    <a
-      className={className}
-      href={waUrl(t.wa.message)}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-magnetic={magnetic}
-      data-wa={placement}
-      onClick={() => track('whatsapp_click', { placement, lang })}
+    <Button
+      variant="ghost"
+      className={cn(LINK_RESET, className)}
+      render={
+        <a
+          href={waUrl(t.wa.message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic={magnetic}
+          data-wa={placement}
+          onClick={() => track('whatsapp_click', { placement, lang })}
+        />
+      }
     >
       <WhatsAppIcon />
       <Roll text={label} />
       <span className="sr-only"> ({t.wa.opens})</span>
-    </a>
+    </Button>
   )
 }

@@ -12,7 +12,10 @@
     "isolatedModules": true,
     "noUnusedLocals": true,
     "noUncheckedSideEffectImports": false,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src", "site.config.json"]
 }

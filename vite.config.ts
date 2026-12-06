@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import site from './site.config.json' with { type: 'json' }
 import vercel from './vercel.json' with { type: 'json' }
 
@@ -18,27 +19,27 @@ const SERVICE_PAGES: [string, string][] = readdirSync(join(root, 'servicos'))
 /** Head and no-script text of the English page, as [Portuguese in index.html, English]. */
 const ENGLISH: [string, string][] = [
   ['<html lang="pt-BR">', '<html lang="en">'],
-  ['Prospect — Estúdio digital de sites e identidade visual', 'Prospect — Digital studio for websites and visual identity'],
+  ['Prospect Work — Estúdio digital de sites e identidade visual', 'Prospect Work — Digital studio for sites and visual identity'],
   [
-    'Não sabe por onde começar? A Prospect ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios.',
-    "Don't know where to start? Prospect helps get your business off the ground: visual identity, website, marketing and ads.",
+    'Não sabe por onde começar? A Prospect Work ajuda a tirar sua empresa do papel: identidade visual, site, marketing e anúncios.',
+    "Don't know where to start? Prospect Work helps get your business off the ground: visual identity, website, marketing and ads.",
   ],
   ['content="pt_BR"', 'content="en_US"'],
   ['<meta property="og:locale:alternate" content="en_US" />', '<meta property="og:locale:alternate" content="pt_BR" />'],
-  ['content="Prospect — Estúdio digital independente"', 'content="Prospect — Independent digital studio"'],
+  ['content="Prospect Work — Estúdio digital independente"', 'content="Prospect Work — Independent digital studio"'],
   [
     'Não sabe por onde começar? A gente ajuda a tirar sua empresa do papel, da identidade visual ao site, marketing e anúncios.',
     "Don't know where to start? We help get your business off the ground, from visual identity to website, marketing and ads.",
   ],
-  ['Logotipo da Prospect em branco sobre fundo preto', 'Prospect logo in white on a black background'],
+  ['Logotipo da Prospect Work em branco sobre fundo preto', 'Prospect Work logo in white on a black background'],
   ['content="Sites, sistemas, identidade visual, marketing e anúncios."', 'content="Websites, systems, visual identity, marketing and ads."'],
   ['Estúdio digital independente: sites, sistemas, identidade visual, marketing e anúncios.', 'Independent digital studio: websites, systems, visual identity, marketing and ads.'],
-  ['Prospect — estúdio digital independente</h1>', 'Prospect — independent digital studio</h1>'],
+  ['Prospect Work — estúdio digital independente</h1>', 'Prospect Work — independent digital studio</h1>'],
   [
     'Não sabe por onde começar? A gente ajuda a tirar sua empresa do papel: criação, identidade visual, sites, landing pages, sistemas, marketing e anúncios.',
     "Don't know where to start? We help get your business off the ground: creation, visual identity, websites, landing pages, systems, marketing and ads.",
   ],
-  ['Fale com a Prospect no WhatsApp: ', 'Message Prospect on WhatsApp: '],
+  ['Fale com a Prospect Work no WhatsApp: ', 'Message Prospect Work on WhatsApp: '],
 ]
 
 // Fills absolute URLs (canonical, Open Graph, JSON-LD), preloads the site font, writes the
@@ -120,7 +121,10 @@ function seo(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), seo()],
+  plugins: [react(), tailwindcss(), seo()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
   build: {
     target: 'es2022',
     rollupOptions: {

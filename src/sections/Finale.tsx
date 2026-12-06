@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Lockup } from '../brand/Logo'
+import { BulbGarland, CandyCane, Pines } from '../components/Natal'
 import { IdeaForm } from '../components/IdeaForm'
 import { ContactLinks, LangToggle, SECTIONS } from '../components/Nav'
 import { Roll } from '../components/Roll'
 import { WaLink } from '../components/WhatsApp'
+import { NATAL } from '../natal'
 import { MQ, reducedMotion } from '../core/env'
 import { S } from '../core/sceneState'
 import { anchor } from '../core/scroll'
@@ -89,6 +91,7 @@ export function Footer() {
   const { t, lang } = useI18n()
   return (
     <footer className="foot">
+      <BulbGarland className="foot-lights" />
       <span className="foot-line" aria-hidden="true" />
       <section className="idea" id="idea" aria-labelledby="idea-title">
         <div className="idea-head">
@@ -139,8 +142,15 @@ export function Footer() {
         </div>
       </div>
       <Lockup className="foot-logo" />
+      {NATAL && (
+        <div className="foot-scene">
+          <CandyCane className="foot-cane foot-cane--left" />
+          <Pines className="foot-pines" />
+          <CandyCane className="foot-cane foot-cane--right" />
+        </div>
+      )}
       <div className="foot-bottom">
-        <span>© 2026 Prospect. {t.footer.rights}</span>
+        <span>© 2026 Prospect Work. {t.footer.rights}</span>
         <a href={lang === 'en' ? '/privacidade#english' : '/privacidade'}>
           <Roll text={t.footer.privacy} />
         </a>

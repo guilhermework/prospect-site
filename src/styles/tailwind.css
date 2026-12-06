@@ -1,0 +1,81 @@
+/* ------------------------------------------------------------------
+   Tailwind v4 for the shadcn-style components (Origin UI / coss ui, 21st.dev).
+   Only theme and utilities are imported: no preflight, so base.css keeps its resets.
+   The shadcn token names point at the Prospect palette in base.css.
+   ------------------------------------------------------------------ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --ui-background: var(--bg);
+  --ui-foreground: var(--off);
+  --ui-card: var(--surface);
+  --ui-card-foreground: var(--off);
+  --ui-popover: var(--elevated);
+  --ui-popover-foreground: var(--off);
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: var(--bg);
+  --ui-secondary: var(--elevated);
+  --ui-secondary-foreground: var(--off);
+  --ui-muted: var(--surface);
+  --ui-muted-foreground: var(--muted);
+  --ui-accent: var(--elevated);
+  --ui-accent-foreground: var(--white);
+  --ui-destructive: #ff8a8a;
+  --ui-border: var(--line);
+  --ui-input: rgba(255, 255, 255, 0.2);
+  --ui-ring: var(--accent);
+  --ui-radius: 0px;
+  --destructive-foreground: var(--color-red-700);
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-700);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-700);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-700);
+}
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-card-foreground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-destructive: var(--ui-destructive);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input);
+  --color-ring: var(--ui-ring);
+  --radius-sm: var(--ui-radius);
+  --radius-md: var(--ui-radius);
+  --radius-lg: var(--ui-radius);
+  --radius-xl: var(--ui-radius);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+}
+
+.dark {
+  --destructive-foreground: var(--color-red-400);
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-400);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-400);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-400);
+}

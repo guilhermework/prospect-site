@@ -1,6 +1,10 @@
 import { useId, useRef, useState } from 'react'
 import { track } from '../core/track'
 import { site, useI18n, waUrl } from '../i18n'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
+import { Label } from './ui/label'
+import { Textarea } from './ui/textarea'
 import { WhatsAppIcon } from './WhatsApp'
 
 type Field = 'idea' | 'name'
@@ -8,6 +12,7 @@ type Field = 'idea' | 'name'
 /**
  * The site sends nothing. Pressing a button opens the visitor's own WhatsApp (or e-mail app)
  * with the idea already written, so the message leaves from their number and they press send.
+ * The fields and buttons are coss ui components; the studio look comes from the site classes.
  */
 export function IdeaForm() {
   const { t, lang } = useI18n()
@@ -47,10 +52,11 @@ export function IdeaForm() {
   return (
     <form className="idea-form" ref={form} onSubmit={(e) => e.preventDefault()} noValidate>
       <div className={`idea-field idea-field--wide ${errors.idea ? 'has-err' : ''}`}>
-        <label htmlFor={`${uid}-idea`}>{t.idea.idea}</label>
-        <textarea
+        <Label htmlFor={`${uid}-idea`}>{t.idea.idea}</Label>
+        <Textarea
           id={`${uid}-idea`}
           name="idea"
+          unstyled
           rows={5}
           maxLength={1500}
           placeholder={t.idea.ideaHint}
@@ -65,8 +71,17 @@ export function IdeaForm() {
         )}
       </div>
       <div className={`idea-field ${errors.name ? 'has-err' : ''}`}>
-        <label htmlFor={`${uid}-name`}>{t.idea.name}</label>
-        <input id={`${uid}-name`} name="name" type="text" maxLength={80} autoComplete="name" aria-invalid={!!errors.name} aria-describedby={err('name')} />
+        <Label htmlFor={`${uid}-name`}>{t.idea.name}</Label>
+        <Input
+          id={`${uid}-name`}
+          name="name"
+          type="text"
+          unstyled
+          maxLength={80}
+          autoComplete="name"
+          aria-invalid={!!errors.name}
+          aria-describedby={err('name')}
+        />
         {errors.name && (
           <p className="idea-err" id={err('name')}>
             {errors.name}
@@ -74,14 +89,14 @@ export function IdeaForm() {
         )}
       </div>
       <div className="idea-actions">
-        <button className="btn btn--solid btn--big" type="button" onClick={() => compose('whatsapp')}>
+        <Button variant="ghost" className="btn btn--solid btn--big" type="button" onClick={() => compose('whatsapp')}>
           <WhatsAppIcon />
           {t.idea.send}
-        </button>
+        </Button>
         {site.email && (
-          <button className="btn btn--line btn--big" type="button" onClick={() => compose('email')}>
+          <Button variant="ghost" className="btn btn--line btn--big" type="button" onClick={() => compose('email')}>
             {t.idea.email}
-          </button>
+          </Button>
         )}
         <p className="idea-note">
           {t.idea.note} <a href={lang === 'en' ? '/privacidade#english' : '/privacidade'}>{t.idea.privacy}</a>

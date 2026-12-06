@@ -42,7 +42,7 @@
   padding: 5.5rem var(--gutter) 1.5rem;
 }
 
-/* proportions of the official lockup: star 234, gap 18, name 760 (same height scale) */
+/* proportions of the official lockup: star 234, gap 18, name 994 = PROSPECT + WORK (same height scale) */
 .hero-lockup {
   --m: min(16.5vw, 30svh);
   display: flex;
@@ -64,7 +64,7 @@
 
 .hero-word {
   display: block;
-  width: calc(var(--m) * 760 / 234);
+  width: calc(var(--m) * 994 / 234);
   height: auto;
   color: var(--white);
 }
@@ -1144,47 +1144,31 @@ canvas.liquid {
   color: var(--white);
 }
 
-.faq details {
+/* the FAQ items use the coss ui accordion (src/components/ui/accordion.tsx); these classes keep the studio look */
+.faq-item {
   border-top: 1px solid var(--line);
+  border-bottom: 0;
 }
 
-.faq summary {
-  display: flex;
+/* the question and the answer of each coss ui accordion item: same size and spacing as the old <summary> */
+.faq-q {
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   min-height: 3.5rem;
   padding: 0.75rem 0;
   font-size: var(--fs-l);
   line-height: 1.35;
   color: var(--white);
-  cursor: pointer;
-  list-style: none;
 }
 
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq summary::after {
-  content: '+';
-  content: '+' / '';
-  flex: none;
-  font-weight: 300;
-}
-
-.faq details[open] summary::after {
-  content: '−';
-  content: '−' / '';
-}
-
-.faq summary:focus-visible {
+.faq-q:focus-visible {
   outline-offset: -2px;
 }
 
-.faq details p {
+.faq-a {
   max-width: 40rem;
   padding-bottom: 1.25rem;
+  font-size: var(--fs-m);
   line-height: 1.6;
   color: #c6c6c6;
 }
@@ -1381,6 +1365,8 @@ canvas.liquid {
 }
 
 .idea-field label {
+  display: block; /* the coss ui label is inline-flex; the studio label is a block */
+  line-height: 1.5;
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -1390,7 +1376,9 @@ canvas.liquid {
 
 .idea-field textarea,
 .idea-field input {
+  display: block; /* the coss ui fields sit inside a span: no line gap under them */
   width: 100%;
+  height: auto; /* the coss ui input has a fixed height; the studio field sizes to its text */
   min-height: 3.25rem;
   padding: 0.85rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -1404,6 +1392,7 @@ canvas.liquid {
 
 .idea-field textarea {
   resize: vertical;
+  field-sizing: fixed; /* the coss ui textarea grows with its text; the studio one keeps its size */
   min-height: 9rem;
   line-height: 1.5;
 }
@@ -1444,6 +1433,12 @@ canvas.liquid {
 .idea-actions .btn:disabled {
   opacity: 0.6;
   pointer-events: none;
+}
+
+/* the coss ui button adds icon rules (opacity, margin) that the studio icon does not use */
+.idea-actions .wa-icon {
+  opacity: 1;
+  margin: 0;
 }
 
 .idea-status {

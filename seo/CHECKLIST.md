@@ -22,12 +22,12 @@ Marque com `x` quando estiver feito. Cada item diz quem faz.
 - [x] Colar o código de verificação do Google em `site.config.json` → `verification.google`
 - [x] Home no Google (confirmado na Inspeção de URL)
 - [ ] Conferir `/en` e as 6 páginas de serviço na Inspeção de URL em 3 a 7 dias
-- [ ] Pedir indexação das 8 páginas `/servicos/site-para-...` (cota diária do Search Console acabou em 03/12/2026)
+- [ ] Pedir indexação das 8 páginas `/servicos/site-para-...` (cota diária do Search Console acabou em 03/12/2026; em 04/12/2026 o navegador do app estava sem login no Google — todas as 8 continuam pendentes)
 - [ ] Criar ou revisar o perfil da empresa no Google (Google Business Profile)
 - [x] Instagram @prospect.work ligado ao site (`social` em `site.config.json`)
 - [ ] Ligar os outros perfis quando existirem (LinkedIn, Behance, TikTok, Facebook)
-- [ ] Usar o mesmo nome “Prospect” e o link do site em todos os perfis
-- [ ] Decidir se há um nome completo da marca para `alternateName` (ex.: “Prospect Work”)
+- [ ] Usar o mesmo nome “Prospect Work” e o link do site em todos os perfis (ficha do Google, Instagram, LinkedIn, Facebook, TikTok, Behance)
+- [x] Nome da marca decidido: “Prospect Work” (05/12/2026). Site trocado; o logotipo ainda não (ver CHANGELOG)
 - [ ] Escolher a ferramenta de medição (ex.: GA4) e atualizar a política de privacidade e a CSP
 - [ ] Decidir sobre a manchete da home (ver ANALISE-INICIAL.md, seção 6)
 

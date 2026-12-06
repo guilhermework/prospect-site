@@ -225,7 +225,7 @@ const Clinic = ({ tx }: { tx: Tx }) => (
 )
 
 const Fitness = ({ tx }: { tx: Tx }) => (
-  <div className="world w-fit">
+  <div className="world w-fitness">
     <div className="wfi-img">
       <Img n="fitness-2" sizes="(max-width: 899px) 80vw, 1000px" />
     </div>
@@ -264,7 +264,7 @@ const Fitness = ({ tx }: { tx: Tx }) => (
 )
 
 const Auto = ({ tx }: { tx: Tx }) => (
-  <div className="world w-auto">
+  <div className="world w-automotive">
     <header className="w-nav">
       <b className="wau-logo">VÉRTICE</b>
       <nav>

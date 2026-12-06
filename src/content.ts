@@ -14,6 +14,8 @@ export const CONTENT = site as {
   email: string
   /** e.g. { "label": "Instagram", "url": "https://…" } */
   social: { label: string; url: string }[]
+  /** the Google Business Profile "write a review" link (g.page/r/…/review) */
+  googleReview: string
   /** e.g. { "name": "…", "role": { "pt": "…", "en": "…" } } */
   team: { name: string; role: Localized }[]
   timeline: Localized

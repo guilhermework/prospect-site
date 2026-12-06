@@ -560,6 +560,19 @@ a:focus-visible .roll::after {
   min-height: 2.75rem;
 }
 
+/* the Google review link: a star in Google's rating yellow */
+.review-link {
+  gap: 0.5rem;
+}
+
+.review-star {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: #fbbc04;
+  fill: currentColor;
+}
+
 .menu-foot a:hover {
   color: var(--accent);
 }

@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { MARK_BODY, MARK_TIP, type Point } from '../brand/logoPaths'
 import { S, type Box } from '../core/sceneState'
 import { clamp01, easeInOut, lerp } from '../core/env'
+import { NATAL } from '../natal'
 
 const TAU = Math.PI * 2
 const smooth = (a: number, b: number, v: number) => {
@@ -128,6 +129,8 @@ export class Universe {
   private groupS = 1
   private lastOpacity = ''
   private disposables: { dispose(): void }[] = []
+  /** the Christmas hat on the flat star: a child of the front plate, shown only while the star is flat */
+  private hat: THREE.Group | null = null
   private n: number
   private height: number
   private tmp = { a: pose(), b: pose(), c: pose(), d: pose(), l: pose(), e: new THREE.Euler(), v: new THREE.Vector3() }
@@ -248,6 +251,10 @@ export class Universe {
       this.beams.push(b)
     })
     this.scene.add(this.group)
+    if (NATAL) {
+      this.hat = this.buildHat()
+      this.slices.find((s) => s.kind === 'core')!.root.add(this.hat)
+    }
 
     // ---------- floating frames: the largest becomes the showcase frame ----------
     const rectGeo = new THREE.BufferGeometry().setFromPoints([
@@ -419,6 +426,28 @@ export class Universe {
     out.s = 1
   }
 
+  /** A red Santa hat with a white trim and pom, on the top point of the star's shape (in the plate's units). */
+  private buildHat(): THREE.Group {
+    const red = new THREE.MeshStandardMaterial({ color: 0xe5383b, roughness: 0.5, metalness: 0.05 })
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, metalness: 0 })
+    const coneGeo = new THREE.ConeGeometry(0.14, 0.42, 24)
+    const brimGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.1, 24)
+    const pomGeo = new THREE.SphereGeometry(0.08, 16, 12)
+    this.disposables.push(red, white, coneGeo, brimGeo, pomGeo)
+    const hat = new THREE.Group()
+    const body = new THREE.Mesh(coneGeo, red)
+    body.position.y = 0.21
+    const trim = new THREE.Mesh(brimGeo, white)
+    const pom = new THREE.Mesh(pomGeo, white)
+    pom.position.y = 0.44
+    hat.add(body, trim, pom)
+    // the top point of the star's shape (markShapes maps MARK_BODY to plate units)
+    const k = 3.3 / 234
+    hat.position.set((227.4 - 117) * k - 0.02, -(7.8 - 128) * k - 0.08, 0.12)
+    hat.rotation.z = -0.35
+    return hat
+  }
+
   private debrisPose(sl: Slice, out: Pose) {
     const { e } = this.tmp
     const [r0, r1, r2, r3, r4, r5, r6] = sl.r
@@ -484,6 +513,10 @@ export class Universe {
     const { a, b, c, d, l } = this.tmp
     const logo = easeInOut(clamp01(S.logo))
     this.logoNow = logo
+    if (this.hat) {
+      this.hat.visible = logo > 0.01
+      this.hat.scale.setScalar(Math.max(logo, 0.0001))
+    }
     const explode = easeInOut(clamp01(Math.max(S.explode, 1 - S.assemble)))
     const pm = easeInOut(clamp01(S.processMix))
     const stage = Math.min(Math.max(S.stage, 0), 3)

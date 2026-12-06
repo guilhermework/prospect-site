@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { BulbGarland } from '../components/Natal'
 import { Pending } from '../components/Pending'
 import { isNarrow, MQ } from '../core/env'
 import { useI18n } from '../i18n'
@@ -48,6 +49,7 @@ export function Services() {
 
   return (
     <section className="svc" id="services" ref={root} tabIndex={-1} aria-labelledby="svc-title">
+      <BulbGarland className="svc-lights" />
       <header className="svc-head">
         <h2 id="svc-title">{t.services.title}</h2>
         <p>{t.services.intro}</p>

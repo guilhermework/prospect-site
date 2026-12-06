@@ -6,11 +6,12 @@ import { S, toBox } from '../core/sceneState'
 import { anchor, scrollToY } from '../core/scroll'
 import { useI18n } from '../i18n'
 import { Wordmark } from '../brand/Logo'
+import { SantaSleigh } from '../components/Natal'
 import { Roll } from '../components/Roll'
 import { WaLink } from '../components/WhatsApp'
 
 /**
- * The first screen is the Prospect lockup. The star is not an image: it is the 3D tower with
+ * The first screen is the Prospect Work lockup. The star is not an image: it is the 3D tower with
  * all its plates stacked flat toward the camera (S.logo = 1). Scrolling fades the name, and
  * the star turns over and opens floor by floor into the tower (S.logo → 0), which then starts
  * to break apart (S.explode) on its way into the showcase.
@@ -161,7 +162,8 @@ export function Hero() {
   return (
     <section className="hero" id="top" ref={root} tabIndex={-1} aria-labelledby="hero-title" data-cursor={`label:${t.cursor.drag}`}>
       <div className="hero-stage">
-        <div className="hero-lockup" role="img" aria-label="Prospect">
+        <SantaSleigh banner={t.natal.banner} />
+        <div className="hero-lockup" role="img" aria-label="Prospect Work">
           {/* the 3D star is drawn into this slot by the WebGL layer */}
           <span className="hero-mark" />
           <span className="hero-name">
